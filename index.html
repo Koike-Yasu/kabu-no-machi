@@ -317,7 +317,7 @@ const clean=s=>String(s??'').normalize('NFKC').replace(/&/g,'＆').replace(/[<>"
 const BASE=[...CO.map(c=>({c,k:both(c[2]),w:both(c[3])+' '+(AKA[c[0]]||'').split(' ').map(norm).join(' '),i:''})),...EX.map(e=>({c:[e[0],null,e[1],e[2],null,null],k:both(e[1]),w:both(e[2])+' '+e[3].split(' ').map(norm).join(' '),i:''}))];
 let LI={src:0};
 const lib=()=>{if(LI.src===list)return LI;const m=new Map(BASE.map(b=>[b.c[0],{...b}])),t=new Set(),ik={};
- for(const r of (list?.t||'').split('\n')){const[c,n0,i0]=r.split('\t');if(!CODE.test(c))continue;t.add(c);const n=clean(n0).replace(/ /g,'\u00a0'),i=clean(i0),x=i&&indOf(i),kw=i?ik[i]??=norm(i)+(x?' '+both(x[0])+' '+x[1].split(' ').map(both).join(' '):''):'';
+ for(const r of (list?.t||'').split('\n')){const[c,n0,i0]=r.split('\t');if(!CODE.test(c))continue;t.add(c);const n=clean(n0).replace(/HLDGS?/g,'ホールディングス').replace(/ /g,'\u00a0'),i=clean(i0),x=i&&indOf(i),kw=i?ik[i]??=norm(i)+(x?' '+both(x[0])+' '+x[1].split(' ').map(both).join(' '):''):'';
   const o=m.get(c);if(o){o.k+=' '+norm(n);o.i=kw}else m.set(c,{c:[c,null,n,x?x[0]:i,null,null],ind:true,k:norm(n),w:'',i:kw})}
  let has=c=>t.has(c);if(list?.b){const b=atob(list.b),X=new Set(list.x);has=c=>/^\d{4}$/.test(c)?!!(b.charCodeAt((c-1300)>>3)&(1<<((c-1300)&7))):X.has(c)}
  return LI={src:list,m,has}};
@@ -359,7 +359,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const loadCsv=async f=>{if(!f)return;try{const o=f.size>8e6?{big:true}:readCsv(decodeFile(await f.arrayBuffer()));ui.imp=o.n&&!o.over?{...o,d:iso(new Date(f.lastModified||Date.now()))}:{err:o.big||o.over?'ファイルが大きすぎます。種別を「かぶミニ寄付」にしぼって、もう一度ダウンロードしてください。':'会社のコードと名前を見つけられませんでした。スーパースクリーナーの「CSV出力」で保存したファイルか確かめてください。'+(o.head?`（ファイルの1行目：${o.head}）`:'')}}catch(e){ui.imp={err:'ファイルを読めませんでした。もう一度選んでください。'}}render()};
 const listPanel=()=>{const p=ui.imp;return `<section class="panel" id="listp"><h2>買える会社の一覧</h2><p>楽天証券の「かぶミニ」（1株から買えるサービス）の対象を読みこむと、「さがす」の検索に、買える会社かどうかが出ます。</p>
 <p class="say">${list?`<b>${day(list.d)}の一覧、${num(list.n).toLocaleString('ja-JP')}社</b>が入っています。${old()?'40日以上たっています。新しい一覧に替えてください。':''}${list.t?'':'この端末では、コードのほかは、アプリにのっている会社だけを名前で探せます。下でCSVを読みこむと、全部の会社を名前で探せます。'}`:'まだ入っていません。'}</p>
-<ol class="ask"><li>パソコンで楽天証券にログインし、「国内株式」から「スーパースクリーナー」を開きます。</li><li>条件の「種別」で「かぶミニ寄付」を選んで検索します。</li><li>「CSV出力」を押して保存します。</li><li>保存したファイルを、下で選びます。</li></ol>
+<ol class="ask"><li>パソコンで楽天証券にログインし、「国内株式」から「スーパースクリーナー」を開きます。</li><li>左の「種別」で「かぶミニ寄付」を押します。右の件数が2,000件くらいに変わります。</li><li>「CSV出力」を押して保存します。</li><li>保存したファイルを、下で選びます。</li></ol>
 <label><span>CSVファイル</span><input id="csv" type="file" accept=".csv,.txt,text/csv,text/plain,application/vnd.ms-excel"></label>
 ${p?.err?`<p class="say down" role="alert">${esc(p.err)}</p>`:p?`<form id="lf" class="say"><p><b>${p.n.toLocaleString('ja-JP')}社</b>を読みとりました。例：${p.ex.map(esc).join('、')}</p>${p.n>3000?'<p class="down">会社の数が多すぎるようです。「かぶミニ寄付」にしぼる前の一覧だと、買えない会社まで「一覧にある」と出てしまいます。</p>':p.n<1000?'<p class="down">会社の数が少なめです。一部の会社だけのファイルではないか確かめてください。</p>':''}${p.ind?'':'<p>業種の列がないので、業種での検索は一部の会社だけになります。</p>'}<label><span>ダウンロードした日</span><input id="l-d" name="d" type="date" required max="${iso(new Date())}" value="${p.d}"></label><div class="row" style="margin-top:14px"><button class="go">この一覧を使う</button><button type="button" data-a="unimp">やめる</button></div></form>`:''}
 <p class="sub" style="margin-top:12px">毎月の家族会議の前に替えると安心です。対象は日々変わるので、最後は注文の画面で確かめてください。${ed()?'一覧を替えたら、新しい家族コードをお子さんに送ってください。':''}</p></section>`};
