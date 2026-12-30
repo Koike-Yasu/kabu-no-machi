@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja" data-site="1"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>かぶのまち</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+.famb{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:start;border:0;border-radius:22px;background:var(--ink);color:var(--card);padding:14px 20px;margin-bottom:14px;font-size:19px}
+h1+p{margin-top:8px}.px{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:16px;padding:7px 0;border-top:1px solid var(--line)}.px>:last-child{white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.acct{display:grid;grid-template-columns:72px 1fr;gap:4px 14px;align-items:center}.acct svg{width:72px;height:72px}.acct .v{white-space:nowrap;font-size:clamp(24px,7.5vw,30px);font-weight:700;line-height:1.25}.meter{position:relative;height:26px;border-radius:8px;background:var(--soft);margin:12px 0 4px;overflow:hidden}.meter i{position:absolute;inset:0 auto 0 0;background:var(--go)}.meter i.c{background:var(--down)}.meter u{position:absolute;inset-block:0;width:3px;background:var(--ink)}
+:root{color-scheme:light dark;--bg:light-dark(#ffd84a,#10243e);--sky:light-dark(#8fd8ee,#1b3a63);--hill:light-dark(#69b86b,#1f4d46);--road:light-dark(#5b6b7c,#0b1728);--ink:light-dark(#17324f,#f3f1e6);--sub:light-dark(#4b6076,#b9c6d6);--card:light-dark(#ffffff,#1b3452);--soft:light-dark(#fff4c9,#24456b);--line:light-dark(#d9dfe6,#3a5878);--go:light-dark(#e23d28,#ff7a60);--onGo:light-dark(#ffffff,#2a0d07);--up:light-dark(#c93f1c,#ff9a78);--down:light-dark(#1f62a8,#8cc4ff);--ok:light-dark(#23703f,#8be0a5);--win:light-dark(#d8f1fb,#ffe28a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,8vw,52px);line-height:1.1}h2{font-size:25px;line-height:1.35}h3{font-size:19px;line-height:1.45}
+main{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+ruby rt{font-size:.55em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 16px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--go);color:var(--onGo);border-color:var(--go);font-weight:700}
+button.plain{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px}
+:focus-visible{outline:4px solid var(--down);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+label{display:block;font-weight:700;margin-top:14px}label>span{display:block}label input,label select,label textarea{font-weight:400}
+.hero{background:var(--sky);display:block;overflow:hidden}.hero svg{display:block;width:100%;height:clamp(210px,42vw,350px)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.top h1{font-size:27px;flex:1}
+.stack{display:grid;gap:14px}.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.who button{display:grid;justify-items:center;padding:14px 8px;border-radius:22px;border-width:0}.who svg{width:92px;height:92px}.who b{font-size:22px;overflow-wrap:anywhere}
+.panel{background:var(--card);border-radius:22px;padding:18px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.cats button{display:grid;justify-items:center;align-content:center;gap:6px;border:0;border-radius:20px;padding:14px 8px;font-weight:700;line-height:1.5}.cats svg{width:76px;height:76px}.cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}.cos button{display:block;text-align:start;border:0;border-radius:20px;padding:14px 18px}#res{margin:12px 0;display:grid;gap:10px}#res:empty{display:none}.cos .res{background:var(--soft)}.btn{display:inline-flex;align-items:center;flex-wrap:wrap;min-height:48px;border:2px solid var(--ink);border-radius:14px;padding:8px 16px;background:var(--card);text-decoration:none;font-weight:700}.btn small{font-size:15px;font-weight:400}details{border-top:2px solid var(--line);margin-top:12px;padding-top:4px}summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px}summary::before{content:'＋'}details[open]>summary::before{content:'−'}.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}.flow li{counter-increment:s;background:var(--card);border-radius:20px;padding:14px 16px 14px 70px;position:relative}.flow li::before{content:counter(s);position:absolute;left:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:700;font-size:22px}.flow .key{outline:4px solid var(--go)}.memo .big{font-size:26px;line-height:1.4}.ask{margin:8px 0;padding-inline-start:1.4em}.ask li{margin:8px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.tabs button{border-color:transparent;padding:8px 4px}.tabs [aria-current]{background:var(--ink);color:var(--card);font-weight:700}
+.les{display:flex;align-items:center;gap:14px;text-align:start;width:100%;border:0;border-radius:20px;padding:12px 16px}.les svg{width:84px;height:66px;flex:none}.les span{flex:1}
+.done{color:var(--ok);font-weight:700}.sub{color:var(--sub);font-size:16px}
+.pic{background:var(--soft);border-radius:18px;display:block;width:100%;max-height:220px;margin:12px 0}
+.opts{display:grid;gap:10px;margin:14px 0}.opts button{text-align:start}.opts .right{border-color:var(--ok);background:var(--soft);font-weight:700}.opts .wrong{border-style:dashed}
+.say{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.go{flex:1 1 170px}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.money b{display:block;font-size:25px;line-height:1.3}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.shop{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px}.shop>svg{width:104px}
+.shop .price{font-size:23px;font-weight:700}.step{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;gap:6px;margin-top:4px}.step button{padding:0;font-size:24px;font-weight:700}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+.bar{margin:10px 0}.bar i{display:block;height:26px;border-radius:8px;background:var(--down);min-width:4px}.bar.me i{background:var(--go)}
+.coins{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.coins i{width:26px;height:26px;border-radius:50%;background:#e2a51c;border:3px solid #b57908}.coins i.no{background:none;border-style:dashed;opacity:.6}
+.chart{width:100%;display:block}.chart text{font-size:13px;fill:var(--sub)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:16px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;padding:8px 0}.chk input{width:26px;min-height:26px;height:26px;flex:none;margin:2px 0;accent-color:var(--go)}
+#note{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:var(--ink);color:var(--card);border-radius:14px;padding:12px 16px}#note:empty{display:none}
+a{color:inherit}ul{margin:6px 0;padding-inline-start:1.3em}
+.pop{animation:pop .35s}@keyframes pop{from{transform:scale(.94);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style></head><body>
+<div id="app"><main><h1>かぶのまち</h1></main></div><div id="note" role="status"></div>
+<script>
+{
+/* ことば：{漢字|かんじ} と書く。小1=ひらがな / 小3=ふりがな / 中2・高1=漢字 */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=(s,l)=>l===0?s.replace(/\{([^|]+)\|([^}]+)\}/g,'$2'):(l===1?s.replace(/\{([^|]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>'):s.replace(/\{([^|]+)\|([^}]+)\}/g,'$1')).replace(/(<[^>]+>)|[ ]/g,(m,a)=>a||'');
+const plain=(s,l)=>T(s,l===0?0:2);
+const yen=(n,l)=>Math.round(n).toLocaleString('ja-JP')+(l===0?'えん':'円');
+const LV=['小1','小3','中2','高1'],KID=['a','b','c','d'],HASH=['sho1','sho3','chu2','ko1'];
+
+/* お店（すべて架空） */
+const SHOP=[
+ {n:'こむぎパン',c:'#e8892b',b:100,d:'パンを {焼|や}いて {売|う}る お{店|みせ}'},
+ {n:'ピコゲーム',c:'#7b4fc9',b:120,d:'ゲームを {作|つく}る {会社|かいしゃ}'},
+ {n:'まちかどバス',c:'#1f7fc4',b:90,d:'{町|まち}の バスを {走|はし}らせる {会社|かいしゃ}'},
+ {n:'ゆきだるまアイス',c:'#e0588f',b:80,d:'アイスを {作|つく}る {会社|かいしゃ}'},
+ {n:'みどりくすり',c:'#23905a',b:110,d:'{薬|くすり}を {売|う}る お{店|みせ}'}];
+const ICON=['<path d="M-13 6q-3-14 13-14t13 14q0 3-3 3h-20q-3 0-3-3z" fill="#d98a34"/><path d="M-6-4l3 6M1-5l3 6" stroke="#fff3d6" stroke-width="2.5" stroke-linecap="round"/>',
+ '<rect x="-14" y="-7" width="28" height="16" rx="8" fill="#7b4fc9"/><path d="M-8 1h7M-4.500-2.500v7" stroke="#fff" stroke-width="2.500"/><circle cx="5" cy="3" r="2" fill="#ffd84a"/><circle cx="9" cy="-1" r="2" fill="#ff8f7a"/>',
+ '<rect x="-14" y="-9" width="28" height="16" rx="4" fill="#1f7fc4"/><path d="M-11-6h6v6h-6zM-3-6h6v6h-6zM5-6h6v6h-6z" fill="#dff3ff"/><circle cx="-7" cy="8" r="3.500" fill="#17324f"/><circle cx="7" cy="8" r="3.500" fill="#17324f"/>',
+ '<path d="M-7 0h14l-7 14z" fill="#d79a4a"/><circle cy="-4" r="8" fill="#f590b8"/><circle cx="-3" cy="-7" r="2" fill="#fff"/>',
+ '<path d="M-4-11h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#23905a"/>'];
+const PC=['#e23d28','#1f62a8','#f0a51e','#23905a','#7b4fc9'];
+const man=(x,y,i,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="1" rx="9" ry="2.500" fill="#000" opacity=".2"/><path d="M-7 0v-11q0-7 7-7t7 7v11z" fill="${PC[i%5]}"/><circle cy="-22" r="6" fill="${i%2?'#f2c39b':'#dca271'}"/><path d="M-6-22q0-7 6-7t6 7q-6-4-12 0z" fill="#3a2a22"/></g>`;
+const shopG=(i,ppl)=>{const c=SHOP[i].c;return `<ellipse cx="58" cy="121" rx="58" ry="5" fill="#000" opacity=".18"/><rect x="6" y="34" width="98" height="86" fill="#fff6e2"/><rect x="88" y="34" width="16" height="86" fill="#e7d3ab"/>
+<rect x="14" y="68" width="42" height="32" rx="3" style="fill:var(--win)"/><path d="M35 68v32M14 84h42" stroke="#fff" stroke-width="2"/><rect x="66" y="66" width="25" height="54" rx="3" fill="${c}"/><rect x="70" y="71" width="17" height="24" rx="2" style="fill:var(--win)"/>
+${[0,1,2,3,4,5].map(k=>`<path d="M${1+k*18} 42h18v13q-9 11-18 0z" fill="${k%2?'#fff':c}"/>`).join('')}<rect x="1" y="38" width="108" height="6" fill="${c}"/><circle cx="55" cy="20" r="20" fill="#fff" stroke="${c}" stroke-width="4"/><g transform="translate(55 20)">${ICON[i]}</g>
+${Array.from({length:ppl},(_,k)=>man(14+k*21,128,k+i,.8)).join('')}`};
+const shopS=(i,ppl)=>`<svg viewBox="0 0 116 132" role="img" aria-label="${SHOP[i].n}">${shopG(i,ppl)}</svg>`;
+const street=()=>`<svg viewBox="0 0 640 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="5つのお店がならぶ商店街"><circle cx="455" cy="52" r="26" fill="#fff3b0"/><path d="M0 150q90-70 190-20t190-20 260 30v110H0z" style="fill:var(--hill)"/><g fill="#fff" opacity=".85"><ellipse cx="190" cy="42" rx="38" ry="12"/><ellipse cx="212" cy="33" rx="22" ry="13"/><ellipse cx="350" cy="58" rx="28" ry="8"/></g><rect y="208" width="640" height="42" style="fill:var(--road)"/><rect y="204" width="640" height="9" fill="#e9dcc0"/><path d="M0 235h640" stroke="#fff" stroke-width="3" stroke-dasharray="22 16"/>${[2,0,1,3,4].map((s,k)=>`<g transform="translate(${22+k*121} 88)">${shopG(s,0)}</g>`).join('')}${[60,150,232,300,372,415,520,600].map((x,k)=>man(x,224,k,1.1)).join('')}</svg>`;
+const FACE=['ぼうし','おだんご','つんつん','ロング','まるい かみ','わけた かみ'];
+const face=(i,f=fam.face[i])=>{const h=['#3a2a22','#5a3420','#2b2b35','#4a2f25'][i],b=PC[i];return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${b}" opacity=".22"/><path d="M18 100q0-28 32-28t32 28z" fill="${b}"/><circle cx="50" cy="48" r="25" fill="#f3c69f"/>${[`<path d="M24 47q0-29 26-29t26 29q-12-13-26-13t-26 13z" fill="${h}"/><path d="M28 28h44l8 6H24z" fill="#ffd84a"/><path d="M32 28q3-15 18-15t18 15z" fill="#ffd84a"/>`,`<path d="M23 52q-2-34 27-34t27 34q-5-14-14-18-18 4-32 0-6 6-8 18z" fill="${h}"/><circle cx="20" cy="36" r="9" fill="${h}"/><circle cx="80" cy="36" r="9" fill="${h}"/>`,`<path d="M24 46l4-20 10 4 4-14 12 9 12-7 3 12 9 1-3 16q-10-12-26-12t-25 11z" fill="${h}"/>`,`<path d="M23 66V42q0-25 27-25t27 25v24q-6-3-6-20-10-2-18-13-8 12-24 14 0 16-6 19z" fill="${h}"/>`,`<path d="M23 50q-3-33 27-33t27 33q-4-13-10-16-17 5-34 0-6 4-10 16z" fill="${h}"/>`,`<path d="M23 50q-3-33 27-33t27 33q-3-9-9-12-18 1-27-11-4 13-18 23z" fill="${h}"/>`][f]||''}<circle cx="41" cy="50" r="3" fill="#17324f"/><circle cx="59" cy="50" r="3" fill="#17324f"/><path d="M42 60q8 7 16 0" fill="none" stroke="#a8482f" stroke-width="3" stroke-linecap="round"/></svg>`};
+
+/* レッスンの絵 */
+const coin=(x,y,o=1)=>`<g transform="translate(${x} ${y})" opacity="${o}"><ellipse cy="4" rx="17" ry="7" fill="#b57908"/><ellipse rx="17" ry="7" fill="#f4bf38"/></g>`;
+const pile=(x,n,g=0)=>Array.from({length:n+g},(_,k)=>coin(x,124-k*10,k>=n?.25:1)).join('');
+const PIC={
+ share:`<g transform="translate(98 8)">${shopG(0,0)}</g>${man(30,126,0,1.3)}${man(66,126,1,1.3)}${man(240,126,2,1.3)}${man(276,126,3,1.3)}${coin(48,64)}${coin(258,64)}<path d="M66 60h20M240 60h-20" stroke="#e23d28" stroke-width="5"/><path d="M82 52l12 8-12 8zM224 52l-12 8 12 8z" fill="#e23d28"/>`,
+ want:`${[0,1,2,3,4].map(k=>man(24+k*24,126,k,1.2)).join('')}<path d="M75 82V34M58 48l17-20 17 20" fill="none" stroke="#e23d28" stroke-width="10"/><path d="M155 20v112" stroke="#17324f" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>${man(232,126,1,1.2)}<path d="M232 26v48M215 60l17 20 17-20" fill="none" stroke="#1f62a8" stroke-width="10"/>`,
+ down:`${pile(80,10)}<path d="M122 80h50" stroke="#1f62a8" stroke-width="8"/><path d="M168 64l24 16-24 16z" fill="#1f62a8"/>${pile(234,7,3)}`,
+ split:`<g transform="translate(20 8)">${shopG(1,0)}</g><path d="M155 16v116" stroke="#17324f" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>${[0,3,4].map((s,k)=>`<g transform="translate(${166+k*46} 72) scale(.42)">${shopG(s,0)}</g>`).join('')}${[0,1,2].map(k=>coin(188+k*46,50)).join('')}`,
+ scam:`<rect x="104" y="6" width="92" height="132" rx="14" fill="#17324f"/><rect x="111" y="18" width="78" height="104" rx="5" fill="#fff"/><rect x="118" y="28" width="58" height="22" rx="8" fill="#ffd84a"/><text x="147" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#17324f">必ず得！</text><rect x="126" y="58" width="56" height="12" rx="6" fill="#c7d2dc"/><path d="M150 76l24 40h-48z" fill="#e23d28"/><path d="M150 88v14" stroke="#fff" stroke-width="5"/><circle cx="150" cy="109" r="3" fill="#fff"/>${man(50,128,2,1.7)}${man(250,128,1,1.7)}`};
+const pic=(k,c='pic')=>`<svg class="${c}" viewBox="0 0 310 142" aria-hidden="true">${PIC[k]}</svg>`;
+
+/* レッスン：p=絵 t=題 x=説明 q=[問題,[選択肢],正解,解説] */
+const LES=[[
+ {p:'share',t:'かぶって なあに？',x:['パンやさんを はじめるには、おかねが いります。','そこで、みんなから すこしずつ おかねを だして もらいます。おかねを だした しるしが「かぶ」です。'],q:[['パンやさんの かぶを もつと、どうなる？',['パンが ぜんぶ もらえる','パンやさんの なかまに なる','まいにち パンを やく'],1,'かぶを もつ ひとは、おみせを おうえんする なかまです。'],['おみせは、あつめた おかねを なにに つかう？',['オーブンを かう','くじびきを する','すてる'],0,'おみせを よくする ために つかいます。']]},
+ {p:'want',t:'ねだんは どうして うごくの？',x:['かぶの ねだんは、まいにち かわります。','ほしい ひとが おおいと あがります。いらない ひとが おおいと さがります。'],q:[['かぶが ほしい ひとが ふえたよ。ねだんは？',['さがりやすい','ずっと おなじ','あがりやすい'],2,'みんなが ほしいと、ねだんは あがりやすく なります。'],['ひとが ほしいと おもうのは、どんな おみせ？',['おきゃくさんが ふえて いる おみせ','いつも しまって いる おみせ','だれも しらない おみせ'],0,'「これから よくなりそう」と おもう おみせが にんきです。']]},
+ {p:'down',t:'へる ことも あるよ',x:['かぶは、ふえる ことも、へる ことも あります。','だから、なくなると こまる おかねは つかいません。'],q:[['100えんの かぶが 80えんに なったよ。いくら へった？',['80えん','20えん','100えん'],1,'100えん から 80えん。20えん へりました。'],['おかねが へったら、どうする？',['おうちの ひとに はなす','ないしょに する','あわてて ぜんぶ うる'],0,'へっても、おこられません。どうしてかな、と いっしょに かんがえよう。']]},
+ {p:'split',t:'わけて もとう',x:['おかねを ぜんぶ ひとつの おみせに いれると、その おみせが こまった とき、たくさん へります。','いくつかの おみせに わけると、あんしんです。'],q:[['どちらが あんしん？',['1つの おみせに ぜんぶ','3つの おみせに わける'],1,'1つが さがっても、ほかの おみせが たすけて くれます。'],['アイスやさんは あめの ひが にがて。いっしょに もつなら？',['ほかの アイスやさん','あめでも おきゃくさんが くる バス'],1,'ちがう しごとの おみせを くみあわせると いいね。']]}
+],[
+ {p:'share',t:'{株|かぶ}って {何|なに}？',x:['{会社|かいしゃ}は、{新|あたら}しい お{店|みせ}や {機械|きかい}の ために お{金|かね}を {集|あつ}めます。お{金|かね}を {出|だ}した {人|ひと}に わたすのが「{株|かぶ}」です。','{株|かぶ}を {持|も}つ {人|ひと}を「{株主|かぶぬし}」と いいます。もうけの {一部|いちぶ}を「{配当|はいとう}」として もらえる ことも あります。'],q:[['{株主|かぶぬし}って、どんな {人|ひと}？',['{会社|かいしゃ}に お{金|かね}を {貸|か}した {人|ひと}','{会社|かいしゃ}の {持|も}ち{主|ぬし}の {一人|ひとり}','{会社|かいしゃ}で {働|はたら}く {人|ひと}'],1,'{小|ちい}さくても、{会社|かいしゃ}の {持|も}ち{主|ぬし}の {一人|ひとり}です。'],['「{配当|はいとう}」とは？',['もうけの {一部|いちぶ}を もらうこと','{株|かぶ}を {売|う}ること','お{店|みせ}の {割引券|わりびきけん}'],0,'{配当|はいとう}が ない {会社|かいしゃ}も あります。']]},
+ {p:'want',t:'{値段|ねだん}は なぜ {動|うご}く？',x:['{株|かぶ}を {買|か}いたい {人|ひと}が {多|おお}いと {値段|ねだん}は {上|あ}がり、{売|う}りたい {人|ひと}が {多|おお}いと {下|さ}がります。','{買|か}いたく なるのは、「これから もうけが ふえそう」と {思|おも}う ときです。'],q:[['パンの {材料|ざいりょう}が {高|たか}く なりました。パン{屋|や}さんの もうけは？',['{減|へ}りやすい','ふえやすい','{関係|かんけい}ない'],0,'かかる お{金|かね}が ふえると、もうけは {減|へ}りやすく なります。'],['もうけの {計算|けいさん}は どれ？',['{売|う}れた お{金|かね} ＋ かかった お{金|かね}','かかった お{金|かね}だけ','{売|う}れた お{金|かね} − かかった お{金|かね}'],2,'{売|う}れても、かかる お{金|かね}が {多|おお}いと もうかりません。']]},
+ {p:'down',t:'{減|へ}った とき、どうする？',x:['{株|かぶ}は {元|もと}の お{金|かね}より {減|へ}る ことが あります。ちょきんとは ちがう ところです。','{減|へ}ったら、「{会社|かいしゃ}が {悪|わる}く なったのか」「{町|まち}じゅうが {下|さ}がったのか」を {調|しら}べます。'],q:[['1000{円|えん}の {株|かぶ}が 700{円|えん}に。どれだけ {減|へ}った？',['300{円|えん}','700{円|えん}','30{円|えん}'],0,'1000 − 700 ＝ 300。300{円|えん} {減|へ}りました。'],['{株|かぶ}に {使|つか}っても よい お{金|かね}は？',['{来週|らいしゅう} {使|つか}う お{金|かね}','{友|とも}だちに {借|か}りた お{金|かね}','しばらく {使|つか}わない お{金|かね}'],2,'すぐ {使|つか}う お{金|かね}や、{借|か}りた お{金|かね}は {使|つか}いません。']]},
+ {p:'split',t:'{分|わ}けて {持|も}つ',x:['{一|ひと}つの {会社|かいしゃ}だけだと、その {会社|かいしゃ}が {悪|わる}く なった ときに {大|おお}きく {減|へ}ります。','ちがう {仕事|しごと}の {会社|かいしゃ}に {分|わ}ける ことを「{分散|ぶんさん}」と いいます。'],q:[['うまく {分|わ}けて いるのは？',['アイス{会社|がいしゃ}を 3つ','アイスと {薬|くすり}と バス','ゲーム{会社|がいしゃ}だけ'],1,'{仕事|しごと}が ちがうと、いっしょに {下|さ}がりにくく なります。'],['{分|わ}けて {持|も}てば、{絶対|ぜったい}に {減|へ}らない？',['{減|へ}る ことも ある','{絶対|ぜったい}に {減|へ}らない'],0,'{減|へ}りかたを {小|ちい}さく できますが、ゼロには なりません。']]}
+],[
+ {p:'share',t:'株主と会社のもうけ',x:['株を持つと、会社の持ち主の一人になります。会社が利益を出すと、一部を配当として受け取れることがあります。','売上は「売れた金額の合計」、利益は「売上から費用を引いた残り」です。売上が大きくても、費用が大きければ赤字になります。'],q:[['売上1,000万円、費用900万円。利益は？',['1,900万円','100万円','900万円'],1,'1,000万円 − 900万円 ＝ 100万円です。'],['会社を調べるとき、まず見たいのは？',['社名のかっこよさ','SNSでの話題だけ','何で稼いでいて、利益が増えているか'],2,'「何で稼ぐか」を自分の言葉で言えない会社は、まだ買わないのが安全です。']]},
+ {p:'want',t:'株価は「これから」で動く',x:['株価は、今の成績だけでなく「これからどうなりそうか」という予想で動きます。','だから、良いニュースでも、みんなの予想より悪ければ下がることがあります。'],q:[['過去最高の利益なのに株価が下がった。考えられる理由は？',['必ず計算ミスだから','もっと良い結果が予想されていたから','利益と株価は無関係だから'],1,'予想との差が、株価を動かします。'],['ニュースを見てすぐ買えば、必ずもうかる？',['値段はもう動いていることが多い','必ずもうかる'],0,'みんなが同じニュースを見ています。知ったときには、もう値段に入っていることが多いです。']]},
+ {p:'down',t:'減ったあとの計算と気持ち',x:['5割下がった株が元の値段に戻るには、5割ではなく2倍になる必要があります。大きな損は取り返しにくいのです。','人は減るとあわて、増えると調子に乗りがちです。買う前に「どうなったら売るか」を書いておくと、落ち着いて決められます。'],q:[['1万円が5割減り、そのあと5割増えた。今いくら？',['1万円','7,500円','5,000円'],1,'1万円 → 5,000円 → 7,500円。元には戻りません。'],['売るかどうかを決めるとき、頼りになるのは？',['買う前に書いた理由とルール','今日の気分','友だちが売ったかどうか'],0,'買った理由がまだ正しいかを確かめます。']]},
+ {p:'split',t:'分散の力',x:['5社に2,000円ずつ、合計1万円を入れたとします。1社が半額になっても、全体の減りは1,000円、つまり10%です。','投資信託は、多くの会社にまとめて投資する商品です。1本でも分散できます。'],q:[['1社に1万円を入れ、その株が半額に。全体では何%減った？',['10%','5%','50%'],2,'1社だけだと、その会社の結果がそのまま全体の結果になります。'],['分散しても防ぎにくいのは？',['1社だけの不祥事','市場全体が下がること','1つの店の火事'],1,'景気が悪くなると、多くの会社が同時に下がります。だから余裕のあるお金で行います。']]},
+ {p:'scam',t:'「必ずもうかる」はうそ',x:['投資に「必ず」はありません。「元本保証で高い利益」「今だけ」「親には内緒で」は、だます人がよく使う言葉です。','有名人の写真や、SNSで仲良くなった人からの誘いも要注意です。お金や個人情報を送る前に、必ず家の人に話してください。'],q:[['SNSで「1万円が必ず10万円に」と誘われた。どうする？',['少額だけ試す','返信せず、家の人に見せる','友だちにも教える'],1,'返信もしないのが安全です。困ったときは消費者ホットライン188に相談できます。'],['投資の話で信用できないのは？',['「損をすることもあります」','「手数料がかかります」','「損はしません。急いで」'],2,'損の可能性を隠し、急がせる話は断りましょう。']]}
+],[
+ {p:'share',t:'会社の値段を考える',x:['株価×発行済株式数が「時価総額」で、市場がつけた会社全体の値段です。1株の値段だけでは、会社の大きさも割高・割安もわかりません。','PER（株価収益率）は、株価を1株あたり利益で割った数字です。利益の何年分の値段かを表します。業種や成長の期待で水準が違うので、同業どうしで比べます。'],q:[['株価1,500円、1株あたり利益100円。PERは？',['15倍','1,400倍','6.7倍'],0,'1,500 ÷ 100 ＝ 15倍。利益15年分の値段です。'],['株価500円のA社と5,000円のB社。割安なのは？',['A社','B社','これだけではわからない'],2,'利益や株数と比べて、はじめて判断できます。']]},
+ {p:'want',t:'株価と期待',x:['株価には、すでに多くの人の予想が入っています。動かすのは「予想との差」です。','決算（会社の成績発表）では、結果だけでなく次の見通しも見られます。好決算で下がることも珍しくありません。'],q:[['最高益の発表後に株価が下がった。最も自然な説明は？',['市場の予想に届かなかった','利益は株価と関係がない','必ず不正がある'],0,'良し悪しではなく、予想との差が効きます。'],['短期の値動きを当て続けることは？',['勉強すれば確実にできる','プロでも難しい'],1,'だから、長く持つことと分散が基本になります。']]},
+ {p:'down',t:'費用と税金',x:['課税口座では、売却益や配当に20.315%の税金がかかります。1万円の利益なら、約2,031円です。','売買のたびに費用もかかります。楽天証券の「かぶミニ」（1株から買えるサービス）は手数料無料ですが、リアルタイム取引では0.22%が値段に上乗せされます（2026年12月確認）。'],q:[['利益が1万円。税金を引いた手取りは約いくら？',['約9,780円','約7,969円','約5,000円'],1,'10,000 − 2,031 ＝ 7,969円です。'],['同じ値動きなら、手元に残りやすいのは？',['毎日何度も売買する','売買の回数が少ない'],1,'売買を重ねるほど、費用と税金が先に出ていきます。']]},
+ {p:'split',t:'分散とインデックス',x:['インデックスは、市場全体の動きを表す指数です。日経平均株価やTOPIXがその例です。同じ動きを目指す投資信託なら、少額で多くの会社に分散できます。','自分で選んだ株の成績は、必ずインデックスと比べます。勝った負けたより、「差が出た理由」を説明できることが大切です。'],q:[['自分の株が+5%、市場全体が+10%。どう考える？',['大成功。理由は不要','増えたが、市場には届かなかった','損をした'],1,'比べる相手を決めると、実力と市場の追い風を分けて考えられます。'],['分散しても残るリスクは？',['市場全体の下落','1社だけの不祥事'],0,'1社ごとのリスクは減らせますが、市場全体のリスクは残ります。']]},
+ {p:'scam',t:'だまされない、借りない',x:['「元本保証で高利回り」「必ず上がる銘柄を教える」は詐欺の定番です。口座やIDを他人に貸すことも、犯罪に使われるおそれがあります。','借りたお金で投資しないことも大原則です。信用取引やFXは、元手を超える損が出ることがあります。未成年口座では取引できません。'],q:[['「口座を貸すだけで5万円」と誘われた。どうする？',['1回だけ貸す','断って、家の人に伝える','友だちを紹介する'],1,'口座の貸し借りは犯罪につながります。断って相談しましょう。困ったら警察相談専用電話 #9110 もあります。'],['投資に使ってよいお金は？',['来月の学費','借りたお金','当分使わない自分の貯金の一部'],2,'なくなっても生活や進学に困らない範囲で行います。']]}
+]];
+
+/* ニュース：s=お店(-1は全部) d=動き% t=見出し w=理由 */
+const EV=[
+ {s:0,d:12,t:'{新|あたら}しい メロンパンが {大人気|だいにんき}！',w:'お{客|きゃく}さんが ふえて、もうけが ふえそうだと {思|おも}う {人|ひと}が {多|おお}かったから。'},
+ {s:0,d:-10,t:'パンの {材料|ざいりょう}の {値段|ねだん}が {上|あ}がった',w:'パンを {作|つく}る お{金|かね}が ふえると、もうけが {減|へ}りやすいから。'},
+ {s:1,d:18,t:'{新|あたら}しい ゲームが {大|だい}ヒット！',w:'たくさん {売|う}れて、もうけが {大|おお}きく ふえそうだから。'},
+ {s:1,d:-15,t:'{新|あたら}しい ゲームの {完成|かんせい}が おくれる',w:'{売|う}り{始|はじ}める {日|ひ}が おそく なり、もうけも {先|さき}に なるから。'},
+ {s:3,d:14,t:'とても {暑|あつ}い {日|ひ}が {続|つづ}いて いる',w:'アイスを {買|か}う {人|ひと}が ふえそうだから。'},
+ {s:3,d:-12,t:'{雨|あめ}の {日|ひ}が {多|おお}くて、すずしい',w:'アイスを {食|た}べたい {人|ひと}が {減|へ}りそうだから。'},
+ {s:2,d:9,t:'{町|まち}に {旅行|りょこう}の {人|ひと}が ふえた',w:'バスに {乗|の}る {人|ひと}が ふえそうだから。'},
+ {s:2,d:-9,t:'バスの {燃料|ねんりょう}の {値段|ねだん}が {上|あ}がった',w:'バスを {走|はし}らせる お{金|かね}が ふえるから。'},
+ {s:4,d:10,t:'{花粉|かふん}で こまる {人|ひと}が ふえた',w:'{薬|くすり}や マスクを {買|か}う {人|ひと}が ふえそうだから。'},
+ {s:4,d:-8,t:'すぐ {近|ちか}くに {別|べつ}の {薬屋|くすりや}が できた',w:'お{客|きゃく}さんが {分|わ}かれて しまいそうだから。'},
+ {s:-1,d:-14,t:'{町|まち}じゅうで お{金|かね}を {使|つか}う {人|ひと}が {減|へ}った',w:'どの お{店|みせ}も お{客|きゃく}さんが {減|へ}りそうだから。{分|わ}けて {持|も}って いても、みんな {下|さ}がる ことが あります。'},
+ {s:-1,d:10,t:'{町|まち}に {人|ひと}が ふえて、お{店|みせ}が にぎやか',w:'どの お{店|みせ}も もうけが ふえそうだから。'},
+ {s:1,d:-7,min:2,t:'ピコゲームが過去最高の利益を発表',w:'良いニュースですが、みんなはもっと大きな利益を予想していました。予想に届かないと、下がることがあります。'}];
+const CASH=[1000,3000,10000,100000],MUL=[1,1,5,30],MON=[6,8,12,12];
+const shopsOf=l=>l===0?[0,1,3]:[0,1,2,3,4];
+const rnd=(n,l)=>l===0?Math.max(10,Math.round(n/10)*10):Math.max(1,Math.round(n));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const newSim=l=>{const S=shopsOf(l),ok=EV.map((e,i)=>i).filter(i=>i!==10&&(EV[i].s<0||S.includes(EV[i].s))&&(EV[i].min||0)<=l);
+ return{l,m:0,ph:'trade',cash:CASH[l],q:[0,0,0,0,0],p:SHOP.map(s=>s.b*MUL[l]),prev:null,ord:shuffle([10,...shuffle(ok).slice(0,MON[l]-1)]),tot:[CASH[l]],idx:[CASH[l]],kinds:0}};
+const val=s=>s.cash+s.q.reduce((a,q,i)=>a+q*s.p[i],0);
+const stepSim=s=>{const e=EV[s.ord[s.m]];s.prev=[...s.p];
+ s.p=s.p.map((p,i)=>{const hit=e.s<0||e.s===i,r=hit?e.d+(Math.random()*4-2):Math.random()*7-2.8;return rnd(p*(1+r/100),s.l)});
+ s.kinds=Math.max(s.kinds,s.q.filter(Boolean).length);s.m++;s.tot.push(val(s));
+ const S=shopsOf(s.l);s.idx.push(Math.round(CASH[s.l]*S.reduce((a,i)=>a+s.p[i]/(SHOP[i].b*MUL[s.l]),0)/S.length));s.ph='why'};
+
+/* データ */
+const FAM0={cap:100000,house:'',houseY:'',order:'parent',day:'お小遣いの日',lv:[0,1,2,3],nick:['','','',''],yomi:['','','',''],face:[0,4,2,5],steps:[]};
+let kids={},cards={},fam={...FAM0},money={tr:[],px:{},hist:[]},list=null,home_='',mode='load',db=null,tts=null,dirty=false;
+let ui={k:-1,parent:false,fam:false,msg:'',tab:'learn',les:null,q:0,pick:null,card:null,del:null,cat:null,co:null,chk:[],qs:'',imp:null,buy:null};
+const app=document.getElementById('app'),note=document.getElementById('note');let nt;
+const tell=s=>{note.textContent=s;clearTimeout(nt);nt=setTimeout(()=>note.textContent='',2600)};
+const LS='kabunomachi';
+const queue={},busy={};
+const flush=async path=>{if(busy[path])return;busy[path]=true;
+ while(path in queue){const d=queue[path];delete queue[path];try{d===null?await db.doc(home_+path).delete():await db.doc(home_+path).set(d)}catch(e){tell('保存できませんでした。通信を確かめて、もう一度おしてください。')}}busy[path]=false};
+const save=(path,d)=>{dirty=true;if(mode==='db'){queue[path]=d&&JSON.parse(JSON.stringify(d));flush(path)}else try{localStorage.setItem(LS,JSON.stringify({kids,cards,fam,money,list}))}catch(e){}};
+const kid=()=>kids[KID[ui.k]]||(kids[KID[ui.k]]={done:{},sim:null});
+const saveKid=()=>save('kid-'+KID[ui.k],kid());
+const lv=()=>fam.lv[ui.k],name=(k,l=1)=>{const n=esc(fam.nick[k]),y=esc(fam.yomi[k]);return !n?(y||LV[fam.lv[k]]):l===0?y||n:l===1&&y&&y!==n?`<ruby>${n}<rt>${y}</rt></ruby>`:n};
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+const goLocal=()=>{if(mode!=='load')return;mode='local';try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){kids=o.kids||{};cards=o.cards||{};fam={...FAM0,...o.fam};money={...money,...o.money};list=o.list||null}}catch(e){}render()};
+const connect=async()=>{const tm=setTimeout(goLocal,10000);
+ try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+ let id=null;try{const u=db&&await window.claude.use('user');id=u&&await u.isOwner()?await u.id():null}catch(e){}
+ if(!db||!id){clearTimeout(tm);goLocal();return}
+ home_='data/users/'+id+'/';const cp=o=>JSON.parse(JSON.stringify(o));
+ /* 保護者のデータは、本人だけが読める場所（data/users/<本人>/）に置く */
+ db.collection('data/users/'+id).onSnapshot(s=>{
+  if(mode==='local'&&dirty)return;if(mode==='load'&&s.metadata.fromCache)return;if(mode==='local'&&s.metadata.fromCache)return;
+  const first=mode!=='db',in_={};for(const d of s.docs)in_[d.id]=cp(d.data());
+  if(first){clearTimeout(tm);window.claude.use('downloads').then(x=>{dl=x;if(x&&!typing())render()},()=>{});mode='db';kids={};cards={}}
+  const put=(o,pre)=>{for(const k in o)if(!busy[pre+k]&&!in_[pre+k])delete o[k];for(const d in in_)if(d.startsWith(pre)&&!busy[d])o[d.slice(pre.length)]=in_[d]};
+  put(kids,'kid-');put(cards,'card-');if(!busy.family)fam={...FAM0,...in_.family};if(!busy.money)money={tr:[],px:{},hist:[],...in_.money};if(!busy.list)list=in_.list||null;
+  if(first||!typing()&&!s.metadata.hasPendingWrites&&Object.values(busy).every(b=>!b))render()},
+ ()=>{clearTimeout(tm);if(mode==='load')goLocal();else tell('つながりが切れました。ページを開き直してください。')})};
+const getTts=async()=>{try{tts=window.claude?.use?await window.claude.use('tts'):null}catch(e){tts=null}
+ if(!tts&&'speechSynthesis' in window&&window.SpeechSynthesisUtterance)tts={stop:()=>speechSynthesis.cancel(),speak:t=>new Promise((ok,no)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;u.onend=ok;u.onerror=e=>no({code:e.error==='interrupted'||e.error==='canceled'?'stop':'x'});speechSynthesis.speak(u)})};
+ if(tts&&!typing())render()};
+const speakBtn=(id='')=>tts&&lv()<2?`<button data-a="speak">${T('{声|こえ}で {聞|き}く',lv())}</button>`:'';
+let speech='';
+
+/* 画面 */
+const home=()=>`<div class="hero">${street()}</div><main><h1>${fam.house?(fam.houseY?`<ruby>${esc(fam.house)}<rt>${esc(fam.houseY)}</rt></ruby>`:esc(fam.house))+'の':''}かぶのまち</h1><p>お店の株を買って、町の1年を見てみよう。だれが遊ぶ？</p>
+<div class="who">${KID.map((_,k)=>`<button data-a="kid" data-v="${k}">${face(k)}<b>${name(k)}</b><span class="sub">${LV[fam.lv[k]]}のことば</span></button>`).join('')}</div>
+<button class="famb" data-a="fam"><span><b>${T('{家族|かぞく} 4{人|にん}の お{金|かね}',1)}</b><br>${money.tr.length||money.at?`${yen(fam.cap*4)} → <b>${yen(KID.reduce((a,_,k)=>a+acct(k).v,0))}</b>`:T('4{人|にん}の お{金|かね}が いま いくらかを {見|み}る',1)}</span><span aria-hidden="true">→</span></button>
+<button data-a="parent">おうちの人のページ</button>
+<p class="sub" style="margin-top:14px">町のお店とニュースは、すべて作り話です。本物のお金は動きません。${mode==='local'?'<br><b>クイズや町の記録は、この端末にだけ残ります。</b>':''}</p></main>`;
+const head=(t,b='home')=>`<div class="top"><button data-a="${b}" aria-label="もどる">← もどる</button><h1>${t}</h1></div>`;
+const kidView=()=>{const l=lv(),t=ui.tab;speech='';
+ if(ui.les!=null)return `<main>${lesson(l)}</main>`;
+ return `<main>${head(name(ui.k,lv()))}<div class="tabs">${[['learn','まなぶ'],['play','ためす'],['find','さがす'],['card','カード']].map(([k,n])=>`<button data-a="tab" data-v="${k}" ${t===k||t==='buy'&&k==='card'?'aria-current="page"':''}>${n}</button>`).join('')}</div>${t==='learn'?learn(l):t==='play'?play(l):t==='find'?find(l):t==='buy'?buyTab(l):cardTab(l)}</main>`};
+const learn=l=>{const d=kid().done||{},n=LES[l].filter((_,i)=>d[l+'-'+i]).length;
+ return `<div class="stack"><h2>${n===LES[l].length?T('ぜんぶ できた！ すごい！',l):T('どれから {学|まな}ぶ？',l)}</h2>${LES[l].map((x,i)=>`<button class="les" data-a="les" data-v="${i}">${pic(x.p,'')}<span><h3>${T(x.t,l)}</h3>${d[l+'-'+i]?`<span class="done">✓ ${T('できた',l)}</span>`:`<span class="sub">${T('クイズ',l)} ${x.q.length}${T('つ',l)}</span>`}</span></button>`).join('')}</div>`};
+const lesson=l=>{const x=LES[l][ui.les],h=head(T(x.t,l),'unles');
+ if(ui.q===0){speech=x.x.map(s=>plain(s,l)).join(' ');return `${h}<div class="panel">${pic(x.p)}<div class="stack">${x.x.map(s=>`<p>${T(s,l)}</p>`).join('')}</div><div class="row" style="margin-top:16px"><button class="go" data-a="nextq">${T('クイズに {進|すす}む',l)}</button>${speakBtn()}</div></div>`}
+ if(ui.q>x.q.length)return `${h}<div class="panel pop"><h2>${T('できた！',l)}</h2><p>${T('{次|つぎ}は「ためす」の {町|まち}で やって みよう。',l)}</p><div class="row" style="margin-top:14px"><button class="go" data-a="toplay">${T('{町|まち}へ {行|い}く',l)}</button><button data-a="unles">${T('ほかの レッスン',l)}</button></div></div>`;
+ const [q,o,a,w]=x.q[ui.q-1],p=ui.pick;speech=p==null?plain(q,l)+'。'+o.map(s=>plain(s,l)).join('。'):plain(w,l);
+ return `${h}<div class="panel"><h2>${T(q,l)}</h2><div class="opts">${o.map((s,i)=>`<button data-a="ans" data-v="${i}" ${p!=null?'disabled style="opacity:1"':''} class="${p==null?'':i===a?'right':i===p?'wrong':''}">${p!=null&&i===a?'◯ ':''}${T(s,l)}</button>`).join('')}</div>${p==null?`<div class="row">${speakBtn()}</div>`:`<div class="say pop" role="status"><b>${T(p===a?'{正解|せいかい}！':'おしい！ ◯の {答|こた}えを {見|み}て みよう。',l)}</b><p>${T(w,l)}</p></div><div class="row" style="margin-top:14px"><button class="go" data-a="nextq">${T('{次|つぎ}へ',l)}</button>${speakBtn()}</div>`}</div>`};
+const dif=(a,b,l)=>{const g=Math.round(a-b);return g===0?`<span>${T('{同|おな}じ',l)}</span>`:`<span class="${g>0?'up':'down'}">${g>0?'▲':'▼'} ${yen(Math.abs(g),l)} ${T(g>0?'ふえた':'{減|へ}った',l)}${l>1?`（${g>0?'+':'−'}${Math.abs(g/b*100).toFixed(1)}%）`:''}</span>`};
+const line=s=>{const n=MON[s.l],all=[...s.tot,...s.idx],lo=Math.min(...all)*.96,hi=Math.max(...all)*1.04,X=i=>12+i*(270/n),Y=v=>112-(v-lo)/(hi-lo||1)*96,pl=(a,c,d='')=>`<polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3.500" ${d}/><circle cx="${X(a.length-1)}" cy="${Y(a[a.length-1])}" r="4.500" fill="${c}"/>`;
+ let y1=Y(s.tot[s.m])+4,y2=Y(s.idx[s.m])+4;if(Math.abs(y1-y2)<15){const m=(y1+y2)/2,k=y1<=y2?1:-1;y1=m-8*k;y2=m+8*k}
+ return `<svg class="chart" viewBox="0 0 350 134" role="img" aria-label="自分のお金と、全部の店に分けた場合の推移"><path d="M12 ${Y(s.tot[0])}H${X(n)}" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="5 5"/>${pl(s.idx,'var(--down)')}${pl(s.tot,'var(--go)')}<text x="${X(s.m)+9}" y="${y1}">自分</text><text x="${X(s.m)+9}" y="${y2}">全部の店</text><text x="12" y="130">はじめ</text></svg>`};
+const coins=(n,base)=>`<div class="coins" aria-hidden="true">${Array.from({length:Math.max(Math.round(n/100),base/100)},(_,i)=>`<i class="${i<Math.round(n/100)?'':'no'}"></i>`).join('')}</div>`;
+const play=l=>{let s=kid().sim;if(!s||s.l!==l)s=kid().sim=newSim(l);const S=shopsOf(l),v=val(s),n=MON[l],e=EV[s.ord[Math.min(s.m,n-1)]];
+ const money=`<div class="panel"><div class="money"><div><span class="sub">${T('{全部|ぜんぶ}の お{金|かね}',l)}</span><b>${yen(v,l)}</b>${s.m?dif(v,CASH[l],l):''}</div><div><span class="sub">${T('まだ {使|つか}って いない お{金|かね}',l)}</span><b>${yen(s.cash,l)}</b></div></div>${l===0?coins(v,1000):''}${l>1&&s.m?line(s):''}</div>`;
+ if(s.ph==='news'){speech=plain(e.t,l)+'。'+(e.s<0?'':SHOP[e.s].n+'の ')+'ねだんは、どうなる？';
+  return `<div class="stack"><div class="panel pop"><p class="sub">${s.m+1}${T('か{月目|げつめ}の ニュース',l)}</p><h2>${T(e.t,l)}</h2><div class="row" style="justify-content:center;margin:10px 0">${(e.s<0?S:[e.s]).map(i=>`<div style="width:${e.s<0?88:150}px">${shopS(i,1)}</div>`).join('')}</div><h3>${e.s<0?T('お{店|みせ}の {株|かぶ}の {値段|ねだん}は、どう なると {思|おも}う？',l):SHOP[e.s].n+T('の {株|かぶ}の {値段|ねだん}は、どう なると {思|おも}う？',l)}</h3><div class="row" style="margin-top:12px"><button data-a="guess" data-v="1" style="flex:1"><span class="up">▲ ${T('{上|あ}がる',l)}</span></button><button data-a="guess" data-v="-1" style="flex:1"><span class="down">▼ ${T('{下|さ}がる',l)}</span></button>${speakBtn()}</div></div></div>`}
+ if(s.ph==='why'){const w=EV[s.ord[s.m-1]],hit=s.g===Math.sign(w.d);speech=plain(w.w,l);
+  return `<div class="stack"><div class="panel pop"><p class="sub">${T(w.t,l)}</p><h2 class="${w.d>0?'up':'down'}">${w.d>0?'▲':'▼'} ${T(w.d>0?'{上|あ}がった':'{下|さ}がった',l)}</h2><p><b>${T(hit?'よそうが {当|あ}たった！':'よそうと ちがったね。{大人|おとな}でも よく はずれます。',l)}</b></p><div class="say">${T(w.w,l)}</div><div style="margin:14px 0">${S.map(i=>`<div class="px"><span>${SHOP[i].n}${s.q[i]?`（${s.q[i]}${T('{株|かぶ}',l)}）`:''}</span><span>${yen(s.prev[i],l)} → <b>${yen(s.p[i],l)}</b> <span class="${s.p[i]>s.prev[i]?'up':s.p[i]<s.prev[i]?'down':''}">${s.p[i]>s.prev[i]?'▲':s.p[i]<s.prev[i]?'▼':'='}</span></span></div>`).join('')}</div><div class="row"><button class="go" data-a="cont">${T(s.m>=n?'けっかを {見|み}る':'{次|つぎ}へ',l)}</button>${speakBtn()}</div></div>${money}</div>`}
+ if(s.ph==='end'){const ix=s.idx[n],mx=Math.max(v,ix,CASH[l]),B=[['{自分|じぶん}で えらんだ',v,1],['{全部|ぜんぶ}の お{店|みせ}に {分|わ}けた',ix],['そのまま ちょきん',CASH[l]]],m=s.kinds===0?'{株|かぶ}を {買|か}わなかったね。{待|ま}つのも {一|ひと}つの {考|かんが}えです。{次|つぎ}は {少|すこ}しだけ {買|か}って みよう。':s.kinds===1?'{一|ひと}つの お{店|みせ}だけに したね。{次|つぎ}は {分|わ}けて みて、{動|うご}きかたを くらべよう。':'{分|わ}けて {持|も}てたね。どの お{店|みせ}が {助|たす}けて くれたか、{話|はな}して みよう。',g=v-CASH[l];
+  return `<div class="stack"><div class="panel pop"><h2>${n}${T('か{月|げつ}が おわったよ',l)}</h2><p style="font-size:21px">${yen(CASH[l],l)} → <b>${yen(v,l)}</b> ${dif(v,CASH[l],l)}</p>${B.map(b=>`<div class="bar ${b[2]?'me':''}"><span>${T(b[0],l)} <b>${yen(b[1],l)}</b></span><i style="width:${b[1]/mx*100}%"></i></div>`).join('')}<div class="say">${T(m,l)}</div>${l===3&&g>0?`<p style="margin-top:12px">もし本物の課税口座で全部売ると、利益${yen(g)}に約${yen(Math.floor(g*.20315))}の税金がかかります。</p>`:''}${l>1?line(s):''}<h3 style="margin-top:16px">${T('おうちの {人|ひと}に {話|はな}そう',l)}</h3><p>${T('いちばん びっくり した ニュースは？ それは なぜ？',l)}</p><div class="row" style="margin-top:14px"><button class="go" data-a="again">${T('もう{一度|いちど} やる',l)}</button></div></div></div>`}
+ return `<div class="stack">${money}<div class="panel"><h2>${s.m?`${s.m}${T('か{月|げつ}たったよ。{買|か}う？ {売|う}る？ そのまま？',l)}`:T('{気|き}に なる お{店|みせ}の {株|かぶ}を {買|か}って みよう',l)}</h2><p class="sub">${T('{残|のこ}り',l)} ${n-s.m}${T('か{月|げつ}。＋で 1{株|かぶ} {買|か}い、−で 1{株|かぶ} {売|う}ります。',l)}</p></div>
+ <div class="shops">${S.map(i=>{const r=s.p[i]/(SHOP[i].b*MUL[l]);return `<div class="shop">${shopS(i,Math.max(0,Math.min(4,Math.round((r-.75)*6))))}<div><h3>${SHOP[i].n}</h3><p class="sub">${T(SHOP[i].d,l)}</p><p class="price">${yen(s.p[i],l)}${s.prev?` <span class="${s.p[i]>=s.prev[i]?'up':'down'}" style="font-size:16px">${s.p[i]>s.prev[i]?'▲':s.p[i]<s.prev[i]?'▼':''}</span>`:''}</p><div class="step"><button data-a="sell" data-v="${i}" id="sell${i}" aria-label="${SHOP[i].n}を1株売る" ${s.q[i]?'':'disabled'}>−</button><span>${s.q[i]}${T('{株|かぶ}',l)}</span><button data-a="buy" data-v="${i}" id="buy${i}" aria-label="${SHOP[i].n}を1株買う" ${s.cash>=s.p[i]?'':'disabled'}>＋</button></div></div></div>`}).join('')}</div>
+ <div class="row"><button class="go" data-a="adv">${T('{次|つぎ}の {月|つき}へ {進|すす}む',l)}</button>${s.m?`<button data-a="again">${T('はじめから',l)}</button>`:''}</div></div>`};
+
+/* 会社さがし：[コード, ジャンル, 名前, していること, 1株の値段, 考える問い] 値段は野村證券・株マトメで確認（2026/12/28〜30） */
+const CDATE='2026年12月28〜30日';
+const CAT=[['{食|た}べもの・{飲|の}みもの','#e8892b','<path d="M-22 4h44q0 20-22 20T-22 4z" fill="#fff"/><path d="M-14 0q-2-16 8-18 4 10 0 18zM2 0q0-14 12-14 2 8-2 14z" fill="#e23d28"/>'],
+ ['お{店|みせ}・レストラン','#e23d28','<path d="M-20-16h40v10h-40z" fill="#ffd84a"/><path d="M-18-6h36v26h-36z" fill="#fff"/><path d="M-4 4h10v16h-10z" fill="#1f62a8"/>'],
+ ['ゲーム・おもちゃ','#7b4fc9','<rect x="-24" y="-12" width="48" height="27" rx="13" fill="#fff"/><path d="M-15 1h12M-9-5v12" stroke="#7b4fc9" stroke-width="4"/><circle cx="8" cy="5" r="3.5" fill="#e23d28"/><circle cx="15" cy="-2" r="3.5" fill="#1f62a8"/>'],
+ ['キャラクター・えいが・{本|ほん}','#d84a80','<path d="M0-24l7 15 16 2-12 11 3 17-14-8-14 8 3-17-12-11 16-2z" fill="#ffd84a"/>'],
+ ['ふく・くつ','#23805a','<path d="M-10-20l-16 10 6 12 6-4v24h28V-2l6 4 6-12-16-10q-10 8-20 0z" fill="#fff"/>'],
+ ['のりもの','#1f7fc4','<rect x="-24" y="-16" width="48" height="28" rx="6" fill="#fff"/><path d="M-18-10h15v10h-15zM3-10h15v10H3z" fill="#1f7fc4"/><circle cx="-12" cy="14" r="6" fill="#17324f"/><circle cx="12" cy="14" r="6" fill="#17324f"/>'],
+ ['{文|ぶん}ぼうぐ・{家|いえ}の もの','#b8740a','<path d="M-22 14L8-20l12 10-30 34-14 4z" fill="#fff"/><path d="M8-20l12 10 4-5-12-10z" fill="#e23d28"/>']];
+const CO=[
+ ['2229',0,'カルビー','ポテトチップスや かっぱえびせんを {作|つく}る',3476,'じゃがいもが あまり とれない {年|とし}は、どう なる？'],
+ ['2269',0,'{明治|めいじ}ホールディングス','チョコレートや ヨーグルトを {作|つく}る',4831,'カカオの {値段|ねだん}が {上|あ}がったら、どう なる？'],
+ ['2206',0,'{江崎|えざき}グリコ','ポッキーや プッチンプリンを {作|つく}る',5178,'{外国|がいこく}でも {売|う}れて いるかな？'],
+ ['2267',0,'ヤクルト{本社|ほんしゃ}','ヤクルトなどの {飲|の}みものを {作|つく}る',2825,'{似|に}た {飲|の}みものと くらべて、ちがう ところは？'],
+ ['2702',1,'{日本|にほん}マクドナルド','マクドナルドの お{店|みせ}を {開|ひら}く',10355,'お{肉|にく}や パンの {値段|ねだん}が {上|あ}がったら、どう なる？'],
+ ['7581',1,'サイゼリヤ','イタリア{料理|りょうり}の レストランを {開|ひら}く',7860,'{安|やす}い {値段|ねだん}で、どうやって もうけて いる？'],
+ ['3563',1,'フード＆ライフ カンパニーズ','「スシロー」の お{店|みせ}を {開|ひら}く',4923,'{魚|さかな}の {値段|ねだん}が {上|あ}がったら、どう なる？'],
+ ['8267',1,'イオン','スーパーや ショッピングモールを {開|ひら}く',1178,'{近|ちか}くに {別|べつ}の スーパーが できたら、どう なる？'],
+ ['3382',1,'セブン＆アイ・ホールディングス','セブン‐イレブンの お{店|みせ}を {開|ひら}く',2282.5,'ほかの コンビニと くらべて、ちがう ところは？'],
+ ['7974',2,'{任天堂|にんてんどう}','ゲーム{機|き}と マリオなどの ゲームを {作|つく}る',9548,'{新|あたら}しい ゲームが {出|で}ない {年|とし}は、どう なる？'],
+ ['7832',2,'バンダイナムコホールディングス','ガンダムや たまごっちなどの おもちゃ、ゲームを {作|つく}る',7149,'{人気|にんき}の キャラクターが {変|か}わったら、どう なる？'],
+ ['7867',2,'タカラトミー','トミカや プラレール、リカちゃんを {作|つく}る',5068,'{子|こ}どもの {数|かず}が {減|へ}ると、どう なる？'],
+ ['6758',2,'ソニーグループ','プレイステーションや {音楽|おんがく}、えいがの {仕事|しごと}を する',4284,'ゲームの ほかに、{何|なに}で もうけて いる？'],
+ ['8136',3,'サンリオ','ハローキティや シナモロールの キャラクターを {育|そだ}てる',973.8,'{人気|にんき}が {長|なが}く {続|つづ}く キャラクターは、どうして？'],
+ ['4661',3,'オリエンタルランド','{東京|とうきょう}ディズニーリゾートを {開|ひら}く',3489,'{雨|あめ}や {暑|あつ}い {日|ひ}が {多|おお}いと、どう なる？'],
+ ['9602',3,'{東宝|とうほう}','えいがを {作|つく}り、えいがかんも {開|ひら}く',1864.5,'{大|だい}ヒットの えいがが ない {年|とし}は、どう なる？'],
+ ['9468',3,'KADOKAWA（かどかわ）','{本|ほん}や まんが、アニメを {作|つく}る',3655,'{紙|かみ}の {本|ほん}を {読|よ}む {人|ひと}が {減|へ}ったら、どう する？'],
+ ['9983',4,'ファーストリテイリング','ユニクロと ジーユーの {服|ふく}を {売|う}る',76170,'{冬|ふゆ}が あまり {寒|さむ}くないと、どう なる？'],
+ ['7936',4,'アシックス','{運動|うんどう}ぐつを {作|つく}る',3920,'ほかの くつの {会社|かいしゃ}と くらべて、ちがう ところは？'],
+ ['7203',5,'トヨタ{自動車|じどうしゃ}','{車|くるま}を {作|つく}る',3627,'{電気|でんき}で {走|はし}る {車|くるま}が ふえたら、どう なる？'],
+ ['9020',5,'JR{東日本|ひがしにほん}','{新幹線|しんかんせん}や {電車|でんしゃ}を {走|はし}らせる',4133,'{家|いえ}で {仕事|しごと}を する {人|ひと}が ふえたら、どう なる？'],
+ ['7984',6,'コクヨ','キャンパスノートや {机|つくえ}を {作|つく}る',895.9,'ノートの かわりに タブレットを {使|つか}う {人|ひと}が ふえたら？'],
+ ['7846',6,'パイロットコーポレーション','{消|け}せる ペン「フリクション」などを {作|つく}る',1974,'{外国|がいこく}でも {売|う}れて いるかな？'],
+ ['9843',6,'ニトリホールディングス','{家具|かぐ}や {家|いえ}で {使|つか}う ものを {売|う}る',3278,'{外国|がいこく}から {買|か}う ものが {高|たか}くなったら、どう なる？'],
+ ['4452',6,'{花王|かおう}','{洗剤|せんざい}や シャンプーを {作|つく}る',4020,'{毎日|まいにち} {使|つか}う ものは、{景気|けいき}が {悪|わる}くても {売|う}れる？']];
+const CHK=['{家|いえ}で よく {使|つか}って いる','{友|とも}だちも {好|す}き','お{店|みせ}が いつも こんで いる','{新|あたら}しい ものが よく {出|で}る','ほかの {会社|かいしゃ}には ない よさが ある','これから {使|つか}う {人|ひと}が ふえそう'];
+const round10=n=>Math.round(n/10)*10;
+const icon=c=>`<svg viewBox="-36 -36 72 72" aria-hidden="true"><circle r="35" fill="${c[1]}"/>${c[2]}</svg>`;
+const HALF='めやすは 1{社|しゃ}に {半分|はんぶん}まで。こえても {買|か}えるよ。';
+const find=l=>{const lim=num(fam.cap),tag=p=>`${T('1{株|かぶ} およそ',l)} <b>${yen(round10(p),l)}</b>${p>lim?`<br><span class="down">${T('いまの {上限|じょうげん}',l)} ${yen(lim,l)} ${T('では {買|か}えません',l)}</span>`:p>lim/2?`<br><span class="sub">${T(HALF,l)}</span>`:''}`;
+ const foot=`<p class="sub">${T('ここに ある {会社|かいしゃ}は、さがす {練習|れんしゅう}の ための {例|れい}です。「{買|か}うと よい {会社|かいしゃ}」では ありません。',l)}${l>0?`${T('{値段|ねだん}は',l)}${CDATE}${T('の ものです。{買|か}う {前|まえ}に、おうちの {人|ひと}と いまの {値段|ねだん}を {見|み}て ください。',l)}`:' ねだんは かわります。かう まえに、おうちの ひとと いまの ねだんを みてね。'}</p>`;
+ if(ui.co){const c=getCo(ui.co),ind=lib().m.get(ui.co)?.ind,ask=c[5]||'{似|に}た {会社|かいしゃ}と くらべて、ちがう ところは？';speech=plain(c[2],l)+'。'+(c[3]?plain(c[3],l)+'。':'')+plain(ask,l);
+  return `<div class="stack"><button data-a="unco" style="justify-self:start">← ${T('ほかの {会社|かいしゃ}',l)}</button><div class="panel"><h2>${T(c[2],l)}</h2>${!c[3]?'':ind?`<p>${T('{業種|ぎょうしゅ}：',l)}${T(c[3],l)}</p>`:`<p>${T(c[3],l)} ${T('{会社|かいしゃ}',l)}</p>`}${c[4]?`<p>${tag(c[4])}</p>`:''}<p>${stat(c[0],l)}</p><p class="sub">${T('{証券|しょうけん}コード',l)} ${c[0]}</p>${listNote(l)}<div class="row" style="margin-top:12px">${ext('https://finance.yahoo.co.jp/quote/'+c[0]+'.T',T('いまの {値段|ねだん}を {見|み}る',l)+'<small>（Yahoo!ファイナンス）</small>')}${speakBtn()}</div></div>
+  <div class="panel"><h2>${T('どうして {気|き}に なった？',l)}</h2><p class="sub">${T('あてはまる ものを おしてね。いくつでも いいよ。',l)}</p><div class="opts">${CHK.map((t,i)=>`<button data-a="chk" data-v="${i}" id="chk${i}" aria-pressed="${ui.chk.includes(i)}" class="${ui.chk.includes(i)?'right':''}">${ui.chk.includes(i)?'✓ ':''}${T(t,l)}</button>`).join('')}</div>
+  <h3>${T('{考|かんが}えて みよう',l)}</h3><ul class="ask"><li>${T(ask,l)}</li>${(l<2?['{好|す}きな {会社|かいしゃ}でも、{株|かぶ}が {上|あ}がるとは かぎらないよ。{悪|わる}く なるのは どんな とき？']:['好きな会社でも、株が上がるとは限りません。人気はもう値段に入っているかもしれません。','会社のサイトの「投資家向け情報（IR）」で、売上と利益がこの3年で増えているかを見よう。',...(l===3?['同じ業種の会社とPERを比べると、期待の大きさがわかります。']:['ライバルはどこ？ この会社が選ばれる理由は？'])]).map(x=>`<li>${T(x,l)}</li>`).join('')}</ul><div class="row" style="margin-top:14px"><button class="go" data-a="mkcard">${T('この {会社|かいしゃ}で カードを {書|か}く',l)}</button></div></div>${c[4]?foot:`<p class="sub">${T('{検索|けんさく}で {出|で}た {会社|かいしゃ}は、「{買|か}うと よい {会社|かいしゃ}」では ありません。',l)}</p>`}</div>`}
+ if(ui.cat!=null)return `<div class="stack"><button data-a="uncat" style="justify-self:start">← ${T('ほかの {好|す}きな もの',l)}</button><h2>${T(CAT[ui.cat][0],l)}</h2><div class="cos">${CO.filter(c=>c[1]===ui.cat).map(c=>`<button data-a="co" data-v="${c[0]}"><h3>${T(c[2],l)}</h3><p>${T(c[3],l)}</p><p class="sub">${tag(c[4])}</p></button>`).join('')}</div>${foot}</div>`;
+ return `<div class="stack">${searchBox(l)}<h2>${T('{好|す}きな ものは どれ？',l)}</h2><p>${T('{好|す}きな ものや {身|み}の まわりの ものから、{作|つく}って いる {会社|かいしゃ}を さがそう。',l)}</p><div class="cats">${CAT.map((c,i)=>`<button data-a="cat" data-v="${i}">${icon(c)}<span>${T(c[0],l)}</span></button>`).join('')}</div>
+ <div class="panel"><h3>${T('ここに ない ものが {好|す}きな とき',l)}</h3><ol class="ask"><li>${T('{袋|ふくろ}や {箱|はこ}の うらで、{会社|かいしゃ}の {名前|なまえ}を さがす。',l)}</li><li>${T('{上|うえ}の らんに {書|か}いて、{買|か}える {会社|かいしゃ}か {調|しら}べる。{買|か}えない {会社|かいしゃ}も あるよ。',l)}</li><li>${T('{買|か}えたら、カードに {書|か}く。',l)}</li></ol><button data-a="newcard2">${T('{自分|じぶん}で {書|か}く',l)}</button></div></div>`};
+
+/* 会社の検索：買えるかどうかは、保護者が読みこんだ楽天証券のCSV（list）だけで判定する。一覧そのものはこのファイルに入れない。
+   EX は [コード, 名前, していること]、AKA は言いかえ、IND は業種の読みと言いかえ */
+const EX=[
+['2897','{日清食品|にっしんしょくひん}ホールディングス','カップヌードルや チキンラーメンを {作|つく}る','どん兵衛 どんべえ ラーメン 焼きそば やきそば'],
+['4578','{大塚|おおつか}ホールディングス','ポカリスエットや {薬|くすり}を {作|つく}る','カロリーメイト オロナミンC 大塚製薬'],
+['2802','{味|あじ}の{素|もと}','{調味料|ちょうみりょう}や {冷凍|れいとう}ギョーザを {作|つく}る','ほんだし 餃子 ぎょうざ クックドゥ クノール'],
+['2811','カゴメ','ケチャップや {野菜|やさい}ジュースを {作|つく}る','トマト 野菜生活'],
+['2809','キユーピー','マヨネーズや ドレッシングを {作|つく}る','キューピー'],
+['2201','{森永製菓|もりながせいか}','ハイチュウや チョコボールを {作|つく}る','お菓子 おかし ラムネ キャラメル inゼリー'],
+['2212','{山崎製|やまざきせい}パン','ランチパックなどの パンを {作|つく}る','ヤマザキ'],
+['2587','サントリー{食品|しょくひん}インターナショナル','なっちゃんや {天然水|てんねんすい}などの {飲|の}みものを {作|つく}る','ペプシ ボス 伊右衛門 ジュース 水'],
+['2579','コカ・コーラ ボトラーズジャパンホールディングス','コカ・コーラの {飲|の}みものを {作|つく}って とどける','ファンタ コーラ 綾鷹 自動販売機'],
+['2593','{伊藤園|いとうえん}','「お～いお{茶|ちゃ}」などの お{茶|ちゃ}を {作|つく}る','おーいお茶 おーいおちゃ 麦茶 むぎちゃ'],
+['7550','ゼンショーホールディングス','すき{家|や}や はま{寿司|ずし}の お{店|みせ}を {開|ひら}く','なか卯 ココス 牛丼 ぎゅうどん 寿司 すし'],
+['3197','すかいらーくホールディングス','ガストや バーミヤンの お{店|みせ}を {開|ひら}く','しゃぶ葉 しゃぶよう ファミレス'],
+['9861','{吉野家|よしのや}ホールディングス','{吉野家|よしのや}や はなまるうどんの お{店|みせ}を {開|ひら}く','牛丼 ぎゅうどん'],
+['2670','エービーシー・マート','くつの お{店|みせ}を {開|ひら}く','ABCマート 靴 スニーカー'],
+['7453','{良品計画|りょうひんけいかく}','{無印良品|むじるしりょうひん}の お{店|みせ}を {開|ひら}く','MUJI 文房具 服'],
+['7532','パン・パシフィック・インターナショナルホールディングス','ドン・キホーテの お{店|みせ}を {開|ひら}く','ドンキ PPIH'],
+['9697','カプコン','モンスターハンターなどの ゲームを {作|つく}る','モンハン ストリートファイター ロックマン'],
+['9684','スクウェア・エニックス・ホールディングス','ドラゴンクエストなどの ゲームを {作|つく}る','ドラクエ ファイナルファンタジー FF スクエニ'],
+['9766','コナミグループ','{遊戯王|ゆうぎおう}や {桃太郎電鉄|ももたろうでんてつ}などの ゲームを {作|つく}る','桃鉄 ももてつ パワプロ プロスピ'],
+['7267','{本田技研工業|ほんだぎけんこうぎょう}（ホンダ）','{車|くるま}や バイクを {作|つく}る','HONDA 自動車'],
+['7309','シマノ','{自転車|じてんしゃ}の {部品|ぶひん}や つりの {道具|どうぐ}を {作|つく}る','釣り'],
+['9201','{日本航空|にほんこうくう}（JAL）','{飛行機|ひこうき}を とばす','ジャル'],
+['9202','ANAホールディングス','{飛行機|ひこうき}を とばす','全日空 全日本空輸 アナ ぜんにっくう'],
+['9022','JR{東海|とうかい}（{東海旅客鉄道|とうかいりょかくてつどう}）','{東海道新幹線|とうかいどうしんかんせん}や {電車|でんしゃ}を {走|はし}らせる','リニア 鉄道 でんしゃ'],
+['9433','KDDI','スマートフォンの auを {動|うご}かす','エーユー UQ povo ケータイ 携帯 スマホ'],
+['9432','NTT（エヌティティ）','{電話|でんわ}や インターネット、ドコモを {動|うご}かす','日本電信電話 docomo 携帯 スマホ'],
+['7951','ヤマハ','ピアノや リコーダーなどの {楽器|がっき}を {作|つく}る','ギター 音楽 おんがく'],
+['8113','ユニ・チャーム','{紙|かみ}おむつや マスクを {作|つく}る','ムーニー ペット'],
+['4911','{資生堂|しせいどう}','{化粧品|けしょうひん}や {日|ひ}やけ{止|ど}めを {作|つく}る','アネッサ コスメ'],
+['4901','{富士|ふじ}フイルムホールディングス','チェキや {医療|いりょう}の {機械|きかい}を {作|つく}る','カメラ 写真 しゃしん フィルム フジフィルム'],
+['7751','キヤノン','カメラや プリンターを {作|つく}る','キャノン 写真 しゃしん'],
+['6752','パナソニック ホールディングス','{電池|でんち}や {家電|かでん}を {作|つく}る','エアコン 冷蔵庫 れいぞうこ テレビ 洗濯機'],
+['4816','{東映|とうえい}アニメーション','ワンピースや プリキュアの アニメを {作|つく}る','ドラゴンボール 漫画 まんが'],
+['8022','{美津濃|みずの}（ミズノ）','{野球|やきゅう}などの {運動|うんどう}の {道具|どうぐ}を {作|つく}る','MIZUNO スポーツ サッカー グローブ'],
+['3048','ビックカメラ','{家電|かでん}や おもちゃの お{店|みせ}を {開|ひら}く','コジマ 電気屋'],
+['4751','サイバーエージェント','ABEMAや ウマ{娘|むすめ}の ゲームを {動|うご}かす','アベマ 広告'],
+['2432','ディー・エヌ・エー','スマホの ゲームや {野球|やきゅう}チームを {動|うご}かす','DeNA ポケポケ ベイスターズ'],
+['7956','ピジョン','ほにゅうびんなど {赤|あか}ちゃんの ものを {作|つく}る','哺乳瓶 哺乳びん ベビー']];
+const AKA={'2229':'じゃがりこ お菓子 おかし ポテチ','2269':'きのこの山 たけのこの里 お菓子 おかし 牛乳','2206':'パピコ ビスコ お菓子 おかし アイス','2702':'マック ハンバーガー ハッピーセット','7581':'ドリア ピザ ファミレス','3563':'寿司 すし おすし','8267':'トップバリュ 買い物 かいもの','3382':'セブンイレブン コンビニ','7974':'ニンテンドー スイッチ ポケモン ゼルダ スプラトゥーン どうぶつの森','7832':'ガシャポン ガンプラ パックマン 太鼓の達人 プリキュア','7867':'ベイブレード 玩具','6758':'プレステ PS5 アニプレックス SONY','8136':'キティ マイメロディ クロミ ポムポムプリン シナモン','4661':'ディズニーランド ディズニーシー','9602':'ゴジラ 映画 えいが 映画館','9468':'角川 小説 漫画','9983':'GU 服','7936':'スニーカー シューズ 靴 スポーツ','7203':'プリウス アルファード TOYOTA 自動車','9020':'JR東日本 Suica スイカ 鉄道 東日本旅客鉄道','7984':'文房具 ぶんぼうぐ','7846':'ボールペン 文房具 ぶんぼうぐ','9843':'お、ねだん以上 ベッド ソファ','4452':'アタック ビオレ メリーズ バブ'};
+const IND=['{水産|すいさん}・{農林業|のうりんぎょう}|{魚|さかな} {野菜|やさい}','{鉱業|こうぎょう}|{石油|せきゆ}','{建設業|けんせつぎょう}|{家|いえ} ビル {工事|こうじ}','{食料品|しょくりょうひん}|{食|た}べもの {飲|の}みもの お{菓子|かし}','{繊維製品|せんいせいひん}|{服|ふく} {布|ぬの}','パルプ・{紙|かみ}|ティッシュ','{化学|かがく}|{洗剤|せんざい} シャンプー {化粧品|けしょうひん}','{医薬品|いやくひん}|{薬|くすり}','{石油|せきゆ}・{石炭製品|せきたんせいひん}|ガソリン','ゴム{製品|せいひん}|タイヤ','ガラス・{土石製品|どせきせいひん}|トイレ セメント','{鉄鋼|てっこう}|{鉄|てつ}','{非鉄金属|ひてつきんぞく}|{金|きん} {銅|どう}','{金属製品|きんぞくせいひん}|なべ','{機械|きかい}|ロボット','{電気機器|でんきき}|{家電|かでん} {電池|でんち} {半導体|はんどうたい}','{輸送用機器|ゆそうようきき}|{車|くるま} {自動車|じどうしゃ} バイク {自転車|じてんしゃ}','{精密機器|せいみつきき}|{時計|とけい} カメラ','その{他製品|たせいひん}|おもちゃ {文房具|ぶんぼうぐ} {楽器|がっき}','{電気|でんき}・ガス{業|ぎょう}|{電力|でんりょく}','{陸運業|りくうんぎょう}|{電車|でんしゃ} {鉄道|てつどう} バス トラック','{海運業|かいうんぎょう}|{船|ふね}','{空運業|くううんぎょう}|{飛行機|ひこうき}','{倉庫|そうこ}・{運輸関連業|うんゆかんれんぎょう}|{荷物|にもつ}','{情報|じょうほう}・{通信業|つうしんぎょう}|スマホ アプリ ゲーム インターネット','{卸売業|おろしうりぎょう}|{商社|しょうしゃ}','{小売業|こうりぎょう}|お{店|みせ} スーパー コンビニ','{銀行業|ぎんこうぎょう}|お{金|かね}','{証券|しょうけん}、{商品先物取引業|しょうひんさきものとりひきぎょう}|{証券会社|しょうけんがいしゃ}','{保険業|ほけんぎょう}|{生命保険|せいめいほけん}','その{他金融業|たきんゆうぎょう}|カード','{不動産業|ふどうさんぎょう}|マンション {土地|とち}','サービス{業|ぎょう}|{遊園地|ゆうえんち} {塾|じゅく}'].map(x=>{const i=x.replace(/\{[^}]*\}/g,m=>m.replace('|','\u0001')).indexOf('|');return[x.slice(0,i),x.slice(i+1)]});
+const CODE=/^[1-9][0-9A-Z][0-9][0-9A-Z]$/;
+const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/株式会社|\(株\)/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・･.,、。\-‐－~〜～&’'「」()]/g,'');
+const both=s=>norm(T(s,0))+' '+norm(T(s,3));
+const indOf=n=>IND.find(x=>norm(T(x[0],3))===norm(n));
+const clean=s=>String(s??'').normalize('NFKC').replace(/&/g,'＆').replace(/[<>"'{}|\t\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+const BASE=[...CO.map(c=>({c,k:both(c[2]),w:both(c[3])+' '+(AKA[c[0]]||'').split(' ').map(norm).join(' '),i:''})),...EX.map(e=>({c:[e[0],null,e[1],e[2],null,null],k:both(e[1]),w:both(e[2])+' '+e[3].split(' ').map(norm).join(' '),i:''}))];
+let LI={src:0};
+const lib=()=>{if(LI.src===list)return LI;const m=new Map(BASE.map(b=>[b.c[0],{...b}])),t=new Set(),ik={};
+ for(const r of (list?.t||'').split('\n')){const[c,n0,i0]=r.split('\t');if(!CODE.test(c))continue;t.add(c);const n=clean(n0).replace(/ /g,'\u00a0'),i=clean(i0),x=i&&indOf(i),kw=i?ik[i]??=norm(i)+(x?' '+both(x[0])+' '+x[1].split(' ').map(both).join(' '):''):'';
+  const o=m.get(c);if(o){o.k+=' '+norm(n);o.i=kw}else m.set(c,{c:[c,null,n,x?x[0]:i,null,null],ind:true,k:norm(n),w:'',i:kw})}
+ let has=c=>t.has(c);if(list?.b){const b=atob(list.b),X=new Set(list.x);has=c=>/^\d{4}$/.test(c)?!!(b.charCodeAt((c-1300)>>3)&(1<<((c-1300)&7))):X.has(c)}
+ return LI={src:list,m,has}};
+const bits=()=>{const{m,has}=lib(),b=new Uint8Array(1088),x=[];if(list.b)return{d:list.d,n:list.n,b:list.b,x:list.x};
+ for(const c of m.keys())if(has(c)){if(/^\d{4}$/.test(c)&&c>=1300)b[(c-1300)>>3]|=1<<((c-1300)&7);else x.push(c)}return{d:list.d,n:list.n,b:btoa(String.fromCharCode(...b)),x}};
+const getCo=c=>lib().m.get(c)?.c||[c,null,'コード '+c,'',null,null];
+const day=(d,l=2)=>{const[y,m,x]=d.split('-').map(Number);return l===0?`${y}ねん ${m}がつ ${x}にち`:`${y}年${m}月${x}日`};
+const old=()=>list&&Date.now()-new Date(list.d+'T00:00').getTime()>40*864e5;
+const stat=(c,l)=>!list?`<span class="sub">${T('{買|か}える {会社|かいしゃ}か、まだ {確|たし}かめて いません。',l)}</span>`:lib().has(c)?`<b class="done">✓ ${T('1{株|かぶ}から {買|か}える {一覧|いちらん}に あります',l)}</b>`:`<b class="down">✕ ${T('1{株|かぶ}から {買|か}える {一覧|いちらん}に ありません',l)}</b>`;
+const ext=(u,t)=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const listNote=l=>`<p class="sub">${list?`${l===0?`${day(list.d,0)}の いちらんで しらべて います。`:`${day(list.d)}${T('の {一覧|いちらん}（',l)}${num(list.n).toLocaleString('ja-JP')}${T('{社|しゃ}）で {調|しら}べて います。',l)}`}${old()?` <b>${T('{少|すこ}し {古|ふる}い {一覧|いちらん}です。',l)}</b>`:''} ${T('{買|か}う {前|まえ}に、おうちの {人|ひと}と {楽天証券|らくてんしょうけん}の {注文|ちゅうもん}の {画面|がめん}で {確|たし}かめてね。',l)}`:T('{買|か}える {会社|かいしゃ}の {一覧|いちらん}は、まだ {入|はい}って いません。おうちの {人|ひと}に {入|い}れて もらおう。',l)}</p>`;
+const results=l=>{const n=norm(ui.qs);if(!n)return '';const {m,has}=lib(),up=ui.qs.normalize('NFKC').trim().toUpperCase();
+ if(n.length<2&&/^[ぁ-んa-z0-9ー]$/.test(n))return `<p>${T('もう {少|すこ}し {長|なが}く {書|か}いてね。',l)}</p>`;
+ const hit=[];if(CODE.test(up)&&!m.has(up)&&list&&has(up))hit.push([0,up]);
+ for(const[c,e]of m){const ks=e.k.split(' ');const r=c===up?0:/^\d+$/.test(n)&&c.startsWith(n)?1:ks.some(k=>k===n)?1:ks.some(k=>k.startsWith(n))?2:e.k.includes(n)?3:e.w.includes(n)?4:e.i.includes(n)?5:9;if(r<9)hit.push([r+(list&&!has(c)?.5:0),c])}
+ hit.sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));
+ const yq=ext('https://finance.yahoo.co.jp/search/?query='+encodeURIComponent(ui.qs.trim()),T('Yahoo!ファイナンスで さがす',l));
+ if(!hit.length)return `<div class="say"><p><b>${T('この アプリでは {見|み}つかりませんでした。',l)}</b></p><p>${T('{漢字|かんじ}の {名前|なまえ}は、{漢字|かんじ}で {書|か}くと {見|み}つかる ことが あります。{袋|ふくろ}や {箱|はこ}の うらの {会社|かいしゃ}の {名前|なまえ}でも {調|しら}べてみよう。{株|かぶ}を {買|か}えない {会社|かいしゃ}も あるよ。',l)}</p><div class="row" style="margin-top:12px">${yq}</div></div>`;
+ return `<p class="sub">${hit.length}${T('{社|しゃ} {見|み}つかりました。',l)}${hit.length>12?T('はじめの 12{社|しゃ}です。{長|なが}く {書|か}くと しぼれます。',l):''}</p><div class="cos">${hit.slice(0,12).map(([,c])=>{const x=getCo(c);return `<button class="res" data-a="co" data-v="${c}"><h3>${T(x[2],l)}</h3>${x[3]?`<p>${T(x[3],l)}</p>`:''}<p>${stat(c,l)}</p></button>`}).join('')}</div>`};
+const searchBox=l=>`<section class="panel"><h2>${T('{買|か}える {会社|かいしゃ}を {調|しら}べる',l)}</h2><label for="qs">${T('{会社|かいしゃ}や {商品|しょうひん}の {名前|なまえ}',l)}${l>1?'、業種、証券コード':''}</label><input id="qs" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" value="${esc(ui.qs)}" placeholder="${l===0?'れい：ポテトチップス':'例：ポテトチップス'}"><div id="res" aria-live="polite">${results(l)}</div>${listNote(l)}</section>`;
+
+/* 楽天証券のCSVを読む。列の名前が変わっても読めるように、見出しがだめなら中身で探す */
+const decodeFile=b=>{const u=new Uint8Array(b);if(u[0]===255&&u[1]===254)return new TextDecoder('utf-16le').decode(b);try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('shift_jis').decode(b)}};
+const rows=t=>{const s=t.slice(0,3000),d=(s.match(/\t/g)||[]).length>(s.match(/,/g)||[]).length?'\t':',',R=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===d){r.push(c);c=''}else if(x==='\n'){r.push(c);R.push(r);r=[];c=''}else if(x!=='\r')c+=x}
+ if(c||r.length){r.push(c);R.push(r)}return R.map(r=>r.map(x=>x.normalize('NFKC').replace(/^=?"?|"$/g,'').trim())).filter(r=>r.some(Boolean))};
+const readCsv=t=>{const R=rows(t),cd=x=>{const m=/^([0-9A-Z]{4})(?:\.T)?$/.exec(x||'');return m&&CODE.test(m[1])?m[1]:null};
+ let h=R.findIndex(r=>r.length>1&&r.some(x=>/コード|code/i.test(x))&&!r.some(cd)),H=h<0?[]:R[h],B=R.slice(h+1),w=Math.max(0,...B.slice(0,50).map(r=>r.length));
+ let ci=H.findIndex(x=>/コード|code/i.test(x)),ni=H.findIndex((x,i)=>i!==ci&&/銘柄|会社名|企業名|名称/.test(x)&&!/数|種別/.test(x)),ii=H.findIndex(x=>/業種/.test(x));
+ const S=B.slice(0,200),rate=i=>new Set(S.map(r=>cd(r[i])).filter(Boolean)).size/(S.length||1);
+ if(ci<0||rate(ci)<.5){ci=-1;for(let i=0;i<w;i++)if(rate(i)>.8){ci=i;break}}
+ const words=i=>{const v=S.map(r=>r[i]||'').filter(x=>/[^\d.,%+\-\s\/:円倍株]/.test(x)&&!cd(x));return new Set(v).size/(S.length||1)};
+ if(ci>=0&&(ni<0||ni===ci||words(ni)<.5)){ni=-1;let best=.7;for(let i=0;i<w;i++)if(i!==ci&&words(i)>best){best=words(i);ni=i}}
+ if(ci<0||ni<0)return{head:(R[0]||[]).slice(0,8).join('、').slice(0,200)};
+ const m=new Map();for(const r of B){const c=cd(r[ci]),n=clean(r[ni]);if(c&&n)m.set(c,[c,n,ii<0?'':clean(r[ii])])}
+ const mk=f=>[...m.values()].map(f).join('\n'),big=x=>new TextEncoder().encode(x).length>2e5;let txt=mk(r=>r.join('\t'));if(big(txt))txt=mk(r=>r[0]+'\t'+r[1]);
+ return{n:m.size,t:txt,ind:ii>=0,ex:[...m.values()].slice(0,3).map(r=>r[1]),over:big(txt)}};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const loadCsv=async f=>{if(!f)return;try{const o=f.size>8e6?{big:true}:readCsv(decodeFile(await f.arrayBuffer()));ui.imp=o.n&&!o.over?{...o,d:iso(new Date(f.lastModified||Date.now()))}:{err:o.big||o.over?'ファイルが大きすぎます。種別を「かぶミニ寄付」にしぼって、もう一度ダウンロードしてください。':'会社のコードと名前を見つけられませんでした。スーパースクリーナーの「CSV出力」で保存したファイルか確かめてください。'+(o.head?`（ファイルの1行目：${o.head}）`:'')}}catch(e){ui.imp={err:'ファイルを読めませんでした。もう一度選んでください。'}}render()};
+const listPanel=()=>{const p=ui.imp;return `<section class="panel" id="listp"><h2>買える会社の一覧</h2><p>楽天証券の「かぶミニ」（1株から買えるサービス）の対象を読みこむと、「さがす」の検索に、買える会社かどうかが出ます。</p>
+<p class="say">${list?`<b>${day(list.d)}の一覧、${num(list.n).toLocaleString('ja-JP')}社</b>が入っています。${old()?'40日以上たっています。新しい一覧に替えてください。':''}${list.t?'':'この端末では、コードのほかは、アプリにのっている会社だけを名前で探せます。下でCSVを読みこむと、全部の会社を名前で探せます。'}`:'まだ入っていません。'}</p>
+<ol class="ask"><li>パソコンで楽天証券にログインし、「国内株式」から「スーパースクリーナー」を開きます。</li><li>条件の「種別」で「かぶミニ寄付」を選んで検索します。</li><li>「CSV出力」を押して保存します。</li><li>保存したファイルを、下で選びます。</li></ol>
+<label><span>CSVファイル</span><input id="csv" type="file" accept=".csv,.txt,text/csv,text/plain,application/vnd.ms-excel"></label>
+${p?.err?`<p class="say down" role="alert">${esc(p.err)}</p>`:p?`<form id="lf" class="say"><p><b>${p.n.toLocaleString('ja-JP')}社</b>を読みとりました。例：${p.ex.map(esc).join('、')}</p>${p.n>3000?'<p class="down">会社の数が多すぎるようです。「かぶミニ寄付」にしぼる前の一覧だと、買えない会社まで「一覧にある」と出てしまいます。</p>':p.n<1000?'<p class="down">会社の数が少なめです。一部の会社だけのファイルではないか確かめてください。</p>':''}${p.ind?'':'<p>業種の列がないので、業種での検索は一部の会社だけになります。</p>'}<label><span>ダウンロードした日</span><input id="l-d" name="d" type="date" required max="${iso(new Date())}" value="${p.d}"></label><div class="row" style="margin-top:14px"><button class="go">この一覧を使う</button><button type="button" data-a="unimp">やめる</button></div></form>`:''}
+<p class="sub" style="margin-top:12px">毎月の家族会議の前に替えると安心です。対象は日々変わるので、最後は注文の画面で確かめてください。${ed()?'一覧を替えたら、新しい家族コードをお子さんに送ってください。':''}</p></section>`};
+
+/* 投資カード */
+const F=[['co','{会社|かいしゃ}の {名前|なまえ}',0],['biz','{何|なに}を して いる {会社|かいしゃ}？',0],['why','えらんだ {理由|りゆう}',0],['bad','{悪|わる}く なると したら、どんな とき？',2],['out','どう なったら {売|う}る？',2]];
+const NUM=[['price','1{株|かぶ}の {値段|ねだん}（{買|か}った とき）'],['qty','{何株|なんかぶ}？'],['now','1{株|かぶ}の {値段|ねだん}（いま）']];
+const cost=c=>(+c.price||0)*(+c.qty||0);
+const mine=()=>Object.entries(cards).filter(([,c])=>c.kid===KID[ui.k]).sort((a,b)=>b[1].at-a[1].at);
+const cardTab=l=>{const c=ui.card;if(c)return `<form id="cf" class="panel"><h2>${T('{投資|とうし}カードを {書|か}く',l)}</h2>${F.filter(f=>f[2]<=l).map(f=>`<label><span>${T(f[1],l)}</span><textarea id="f-${f[0]}" name="${f[0]}" rows="${f[0]==='co'?1:2}" maxlength="200" ${f[0]==='co'?'required':''}>${esc(c[f[0]])}</textarea></label>`).join('')}<div class="two">${NUM.map(f=>`<label><span>${T(f[1],l)}</span><input id="f-${f[0]}" name="${f[0]}" type="number" inputmode="decimal" min="0" step="any" value="${esc(c[f[0]])}"></label>`).join('')}</div><p id="cs" class="say">${sumText(c,l)}</p><label><span>${T('ふりかえり（あとで {書|か}く）',l)}</span><textarea id="f-rev" name="rev" rows="2" maxlength="300">${esc(c.rev)}</textarea></label><div class="row" style="margin-top:16px"><button class="go">${T('{保存|ほぞん}する',l)}</button><button type="button" data-a="uncard">${T('やめる',l)}</button></div></form>`;
+ const L=mine();return `<div class="stack"><div class="panel"><h2>${T('{本物|ほんもの}の {会社|かいしゃ}を カードに しよう',l)}</h2><p>${T('{家|いえ}に ある {物|もの}や、{好|す}きな お{店|みせ}の {会社|かいしゃ}を {書|か}いて みよう。{家族会議|かぞくかいぎ}で {見|み}せてね。',l)}</p><div class="row" style="margin-top:12px"><button class="go" data-a="tab" data-v="find">${T('{会社|かいしゃ}を さがす',l)}</button><button data-a="newcard">${T('{自分|じぶん}で {書|か}く',l)}</button><button data-a="buyflow">${T('{買|か}う ときの ながれ',l)}</button></div></div>
+ ${L.map(([id,x])=>`<article class="panel"><h3>${esc(x.co)}</h3>${F.slice(1).filter(f=>x[f[0]]).map(f=>`<p style="margin-top:8px"><span class="sub">${T(f[1],l)}</span><br>${esc(x[f[0]])}</p>`).join('')}${cost(x)?`<p class="say">${sumText(x,l)}</p>`:''}${x.rev?`<p style="margin-top:8px"><span class="sub">${T('ふりかえり',l)}</span><br>${esc(x.rev)}</p>`:''}<div class="row" style="margin-top:10px">${ui.del===id?`<span>${T('{消|け}して いい？',l)}</span><button data-a="delyes" data-v="${id}">${T('{消|け}す',l)}</button><button data-a="delno">${T('やめる',l)}</button>`:`<button class="go" data-a="buyflow" data-v="${id}">${T('{買|か}う ときの ながれ',l)}</button><button data-a="edit" data-v="${id}">${T('{直|なお}す',l)}</button><button data-a="copycard" data-v="${id}">${T('{文|ぶん}を コピー',l)}</button><button class="plain" data-a="del" data-v="${id}">${T('{消|け}す',l)}</button>`}</div></article>`).join('')||`<p>${T('まだ カードは ありません。',l)}</p>`}</div>`};
+const sumText=(c,l)=>{const a=cost(c);if(!a)return T('{値段|ねだん}と {株|かぶ}の {数|かず}を {入|い}れると、{合計|ごうけい}が {出|で}ます。',l);
+ const others=mine().filter(([id])=>id!==c.id).reduce((s,[,x])=>s+cost(x),0),lim=num(fam.cap),over=others+a>lim,same=mine().filter(([id,x])=>id!==c.id&&c.co&&x.co===c.co).reduce((s,[,x])=>s+cost(x),a);
+ return `${T('{合計|ごうけい}',l)} <b>${yen(a,l)}</b>${+c.now?` → <b>${yen(c.now*c.qty,l)}</b> ${dif(c.now*c.qty,a,l)}`:''}${over?`<br><span class="down">${T('{全部|ぜんぶ}の カードを {合|あ}わせると、いまの {上限|じょうげん}',l)} ${yen(lim,l)} ${T('を こえます。おうちの {人|ひと}に {相談|そうだん}しよう。',l)}</span>`:same>lim/2?`<br><span class="sub">${T(HALF,l)}</span>`:''}`};
+
+/* 買うときの流れ。楽天証券の手順は公式ページ（かぶミニの操作ガイドと取引ルール）で2026年12月末に確認 */
+const FLOW=[['カードを {書|か}く','どうして {買|か}いたいか、{悪|わる}く なるのは どんな ときかを {考|かんが}える。'],
+['{家族会議|かぞくかいぎ}で {話|はな}す','カードを {見|み}せて、しつもんに こたえる。'],
+['{買|か}える {会社|かいしゃ}か、いくらかを {見|み}る','「さがす」で {調|しら}べて、いまの {値段|ねだん}も {見|み}る。'],
+['{何株|なんかぶ} {買|か}うか {決|き}める','{値段|ねだん}に {株|かぶ}の {数|かず}を かける。{値段|ねだん}は {動|うご}くので、お{金|かね}を すこし {残|のこ}して おく。'],
+['おうちの {人|ひと}が {注文|ちゅうもん}する','{会社|かいしゃ}の {名前|なまえ}、{何株|なんかぶ}、「{買|か}う」。この 3つを いっしょに {声|こえ}に {出|だ}して {確|たし}かめる。'],
+['{買|か}えたか {見|み}る','{注文|ちゅうもん}しても、まだ {買|か}えて いない ことが あるよ。{夜|よる}に {注文|ちゅうもん}したら、つぎに お{店|みせ}（{株|かぶ}の {市場|しじょう}）が {開|ひら}く {日|ひ}の {朝|あさ}に {決|き}まる。'],
+['みんなの {画面|がめん}を {新|あたら}しく する','おうちの {人|ひと}が、{買|か}えた {数|かず}と {値段|ねだん}を {入|い}れる。']];
+const buyTab=l=>{const c=cards[ui.buy],self=ui.k===3&&fam.order==='self',S=FLOW.map((x,i)=>i===4&&self?['{自分|じぶん}で {注文|ちゅうもん}する',x[1]]:x);speech=S.map((x,i)=>`${i+1}。${plain(x[0],l)}。${plain(x[1],l)}`).join(' ');
+ return `<div class="stack"><button data-a="tab" data-v="card" style="justify-self:start">← ${T('カードへ もどる',l)}</button><h2>${T('{買|か}う ときの ながれ',l)}</h2>${c?`<section class="panel memo"><p class="sub">${T('{注文|ちゅうもん}メモ',l)}</p><h3>${esc(c.co)}</h3>${cost(c)?`<p class="big">${T('{買|か}う',l)} <b>${num(c.qty)}${T('{株|かぶ}',l)}</b></p><p>${sumText({...c,id:ui.buy,now:''},l)}</p>`:`<p>${T('カードに {値段|ねだん}と {株|かぶ}の {数|かず}を {書|か}くと、ここに {出|で}ます。',l)}</p>`}</section>`:''}
+ <ol class="flow">${S.map((x,i)=>`<li class="${i===4?'key':''}"><h3>${T(x[0],l)}</h3><p>${T(x[1],l)}</p></li>`).join('')}</ol>${speakBtn()}<p class="sub">${T('{買|か}わない ことに しても いいよ。{考|かんが}えた ことが べんきょうに なる。',l)}</p></div>`};
+const orderPanel=()=>`<section class="panel"><h2>楽天証券で注文するとき</h2><p>1株から買う「かぶミニ」の手順です。はじめの1回は、お子さんと並んで画面を見ながら進めるのがおすすめです。</p>
+<h3 style="margin-top:14px">注文の前に</h3><ul class="ask"><li><b>お子さんの口座</b>のIDでログインしているか確かめます。ご自分の口座で買うと、お子さんの株になりません。</li><li>15歳未満は登録した親が注文します。15歳以上は、手続きをすれば本人が注文できます。</li><li>入金は、お子さん名義の銀行口座からが原則です。親が取引する人になっている場合は、「リアルタイム入金」で親名義の口座からも入れられます。</li></ul>
+<details open><summary>スマホのブラウザーで注文する</summary><ol class="ask"><li>ログインして、左上の「メニュー」から「国内株式」を開きます。</li><li>会社の名前かコードを入れて、虫めがねを押します。</li><li>その会社の「注文」を押し、「通常注文」、「買う」の順に押します。</li><li>「かぶミニ（単元未満株）」を押します。これが出ない会社は、1株では買えません。</li><li>「数量」に株数、「価格」に注文のしかた、「口座区分」（わからないときは「特定」）、「暗証番号」（取引暗証番号）を入れます。</li><li>「注文内容を確認する」を押し、会社の名前、株数、「買い」を声に出して確かめます。</li><li>「注文する」を押します。</li></ol></details>
+<details><summary>パソコンで注文する</summary><ol class="ask"><li>ログインして、「国内株式」、「注文」、「買い注文」の順に開き、会社の名前かコードで探します。</li><li>「買い」を押し、「かぶミニ（単元未満）」のタブに切り替えます。</li><li>はじめてのときは約款を読み、「同意して注文（単元未満株式）に進む」を押します。</li><li>数量、価格、口座、暗証番号を入れて「注文内容を確認する」を押します。</li><li>確かめて「注文」を押します。</li></ol></details>
+<details><summary>注文できる時間と、値段の決まり方</summary><ul class="ask"><li><b>夜から朝（17:00〜8:45）「寄付（よりつき）」：</b>つぎに市場が開く日の、朝いちばんの値段で買います。値段の指定はできません。上乗せの費用はなく、学校や仕事のある日でも使いやすい方法です。結果は9:05〜9:30ごろに出ます。</li><li><b>昼間（9:00〜11:30、12:30〜15:25）「リアルタイム」：</b>その場の値段で買います。「成行」は値段を決めずにすぐ買う方法、「指値」は買ってもよい値段を決める方法です。0.22%の上乗せがあります。</li><li>どちらも売買の手数料は0円です。</li><li>注文するときは、実際の値段より多めのお金が必要です（値段がその日の上限まで上がった場合の額で確保されます）。10万円ちょうどの株は、10万円では注文できないことがあります。</li></ul></details>
+<details><summary>買えたか確かめる</summary><ul class="ask"><li>「メニュー」、「国内株式」、「注文照会」の順に開くと、注文の結果が見られます。</li><li>朝9時30分までに値段がつかなかったときなど、買えずに終わることもあります。その場合、お金は減りません。</li></ul></details>
+<p class="sub" style="margin-top:12px">楽天証券の公式の案内を2026年12月末に読んでまとめました。アプリ「iSPEED」でも注文できますが、画面の手順は確かめられていません。画面は変わることがあります。</p><div class="row" style="margin-top:12px">${ext('https://www.rakuten-sec.co.jp/web/domestic/ols/demo/buy1_sp.html','公式の手順（スマホ）')}${ext('https://www.rakuten-sec.co.jp/web/domestic/ols/demo/buy_pc.html','公式の手順（パソコン）')}</div></section>
+<section class="panel"><h2>画面写真で、みんなの数字を更新する</h2><ol class="ask"><li>買えたら、お子さんの口座の「注文照会」と、持っている株の一覧を画面写真にとります。</li><li>口座番号と氏名が写っていたら、切り取るか塗りつぶします。パスワードや暗証番号の画面は送らないでください。</li><li>Claudeのプロジェクトのチャットに、「だれの分か」を書いて送ります。</li><li>Claudeが読みとった会社、株数、値段を確かめて、「OK」と返します。</li><li>この画面の数字が変わります。自分のサイトに載せているときは、お子さんの端末にもそのまま届きます。家族コードを使っているときは、「家族4人のお金」から新しいコードを送ってください。</li></ol><p class="sub">月に1回の値段の更新も、同じ方法でできます。</p></section>`;
+
+/* 自分のサイトに載せる版：名前と金額は、合言葉で暗号にした kazoku.json だけに入れる（PBKDF2 + AES-GCM） */
+const SITE=document.documentElement.dataset.site==='1',PASS='kabunomachi-pass';let gate=SITE?'wait':null,dl=null;
+const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)},pw=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const keyOf=async(p,salt,n)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw(p)),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+/* 書きこみ用の公開鍵(p)と、合言葉で包んだ読みとり用の鍵(k)を分ける。合言葉を知らなくても、中身の更新だけはできる */
+const EC={name:'ECDH',namedCurve:'P-256'},ran=n=>crypto.getRandomValues(new Uint8Array(n)),ab=b=>new Uint8Array(b),mix=(pub,priv,u)=>crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,[u]);
+const seal=async(p,o)=>{const S=crypto.subtle,n=600000,s=ran(16),i=ran(12),j=ran(12),A=await S.generateKey(EC,true,['deriveKey']),E=await S.generateKey(EC,true,['deriveKey']);
+ const k=ab(await S.encrypt({name:'AES-GCM',iv:i},await keyOf(p,s,n),await S.exportKey('pkcs8',A.privateKey))),d=ab(await S.encrypt({name:'AES-GCM',iv:j},await mix(A.publicKey,E.privateKey,'encrypt'),new TextEncoder().encode(JSON.stringify(o))));
+ return JSON.stringify({v:2,n,s:b64(s),i:b64(i),k:b64(k),p:b64(ab(await S.exportKey('raw',A.publicKey))),e:b64(ab(await S.exportKey('raw',E.publicKey))),j:b64(j),d:b64(d)})};
+const unseal=async(p,x)=>{const S=crypto.subtle,A=await S.importKey('pkcs8',await S.decrypt({name:'AES-GCM',iv:u8(x.i)},await keyOf(p,u8(x.s),Math.min(2e6,num(x.n))),u8(x.k)),EC,false,['deriveKey']),E=await S.importKey('raw',u8(x.e),EC,false,[]);
+ return JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u8(x.j)},await mix(E,A,'decrypt'),u8(x.d))))};
+const take=o=>{fam={...fam,...o.f};money=o.m;if(o.l&&(SITE||!list||o.l.d>list.d)){const t=o.l.t||list?.t;list={...o.l,...(t?{t}:{})}}save('family',fam)};
+const siteLoad=async p=>{let x;try{const r=await fetch('kazoku.json',{cache:'no-store'});if(!r.ok)throw 0;x=await r.json()}catch(e){gate=localStorage.getItem(PASS)&&money.at?null:'none';if(!gate)tell('最新の数字を読めませんでした。前に読んだ数字を出しています。');return render()}
+ const w=p||localStorage.getItem(PASS);if(!w){gate='ask';return render()}
+ try{const o=await unseal(w,x);take(valid(o));localStorage.setItem(PASS,w);gate=null}catch(e){gate=p?'bad':'ask'}render()};
+const gateView=()=>`<div class="hero">${street()}</div><main><h1>かぶのまち</h1>${gate==='wait'?'<p>読みこんでいます…</p>':gate==='none'?'<p>いまは読みこめません。しばらくしてから、もう一度開いてください。</p>':`<form id="gf" class="panel" style="margin-top:16px"><h2>${T('{合言葉|あいことば}を {入|い}れてね',1)}</h2><p>${T('おうちの {人|ひと}から {聞|き}いた ことばです。この {端末|たんまつ}では {1回|いっかい}だけで だいじょうぶ。',1)}</p><label><span>${T('{合言葉|あいことば}',1)}</span><input id="g-p" name="p" type="text" autocomplete="off" autocapitalize="off" required></label>${gate==='bad'?`<p class="down" role="alert" style="margin-top:12px">${T('{合言葉|あいことば}が ちがう みたい。もう {一度|いちど} {入|い}れてね。',1)}</p>`:''}<div class="row" style="margin-top:14px"><button class="go">${T('{開|ひら}く',1)}</button></div></form>`}</main>`;
+const sitePanel=()=>!dl?'':`<details><summary>自分のサイトに載せるファイルを作る</summary><p>はじめの1回だけ使います。4人の名前、お金の記録、買える会社の一覧を、合言葉がないと読めないファイル（kazoku.json）にします。できたファイルは、Claudeのチャットに送って構いません。</p><p>そのあとの更新は、合言葉なしでClaudeができます。お子さんの端末は、開くたびに新しい数字を読みこみます。家族コードは要りません。</p><form id="sf"><label><span>合言葉（12文字以上）</span><input name="p" id="sf-p" type="text" autocomplete="off" minlength="12" required></label><p class="sub">関係のない言葉を4つほどつなげると、覚えやすく破られにくくなります。空白、全角と半角、ひらがなとカタカナの違いは区別しません。名前や誕生日は避け、合言葉そのものはチャットに書かないでください。忘れたら、このファイルを作り直します。</p><div class="row" style="margin-top:12px"><button class="go">ファイルを作る</button></div></form></details>`;
+
+/* おうちの人 */
+const STEP=['先月から増えたか減ったかを見る','増えた・減った理由を、1人ずつ予想して話す','買いたい会社がある子が、投資カードを発表する','親は「なぜ？」と「悪くなるとしたら？」の2つを聞く','買うと決めたら、親がお子さんの口座から注文する','「家族4人のお金」の値段を更新し、カードに「ふりかえり」を書く'];
+const sel=(id,t,o,v)=>`<label><span>${t}</span><select id="s-${id}" data-s="${id}">${o.map(([k,n])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${n}</option>`).join('')}</select></label>`;
+const parentView=()=>`<main>${head('おうちの人のページ')}<div class="stack">${mode==='local'?`<p class="sub">ここで変えた設定は、この端末だけのものです。${SITE?'サイトの新しいファイルを読むと、名前と上限は元にもどります。':''}</p>`:''}
+<section class="panel"><h2>今月の家族会議</h2><p>30分が目安です。終わったものに印をつけてください。</p>${STEP.map((s,i)=>`<label class="chk"><input type="checkbox" id="st${i}" data-step="${i}" ${fam.steps.includes(i)?'checked':''}><span>${s}</span></label>`).join('')}<button data-a="reset">来月のために印を消す</button></section>
+<section class="panel"><h2>お金のルール</h2><p>今は仮の設定です。家族で決めたら、いつでも変えられます。</p><div class="two">
+<label><span>1人あたりの上限（円）</span><input id="s-cap" data-s="cap" type="number" inputmode="numeric" min="0" step="1000" value="${esc(fam.cap)}"></label>
+${sel('order','いちばん上の子の注文',[['parent','最初は親が注文'],['self','本人が注文（手続きが必要）']],fam.order)}
+${sel('day','家族会議の日',['お小遣いの日','毎月 第1日曜','毎月 最後の日曜'].map(x=>[x,x]),fam.day)}</div><p class="say">4人とも、最初からこの金額まで使えます。1社に入れるのは半分までが目安ですが、超えても構いません。10万円が3割下がると7万円になります。</p></section>
+<section class="panel"><h2>名前とことばの学年</h2><p>名前は、この画面と、家族コードを入れた端末にだけ出ます。進級したら、ことばの学年を変えてください。</p><div class="two"><label><span>家の名前（例：山田家）</span><input id="s-house" data-s="house" maxlength="12" value="${esc(fam.house)}"></label><label><span>家の名前の読みがな</span><input id="s-houseY" data-s="houseY" maxlength="16" value="${esc(fam.houseY)}"></label></div><div class="two">${KID.map((_,k)=>`<div><label><span>${k+1}人目の呼び名</span><input id="n${k}" data-n="${k}" maxlength="12" value="${esc(fam.nick[k])}" placeholder="${LV[k]}"></label><label><span>読みがな</span><input id="y${k}" data-y="${k}" maxlength="12" value="${esc(fam.yomi[k])}"></label>${sel('face'+k,'絵',FACE.map((x,i)=>[i,x]),fam.face[k])}${sel('lv'+k,'ことばの学年',LV.map((x,i)=>[i,x]),fam.lv[k])}</div>`).join('')}</div></section>
+${orderPanel()}
+${listPanel()}
+<section class="panel"><h2>声かけのこつ</h2><ul><li>会社さがしは、家にある物や買い物の途中で「これはどの会社が作っているのかな」と聞くことから始めます。</li><li>「さがす」の25社は、楽天証券の「かぶミニ」（1株から買えるサービス）の2024年12月の一覧にあった会社です。対象は変わるので、上の一覧を読みこむか、注文の前に楽天証券の画面で確かめてください。</li><li>増えた額より、「理由を考えられたこと」をほめます。</li><li>減っても責めず、お金の穴埋めもしません。</li><li>買わない月があっても構いません。</li></ul></section></div></main>`;
+
+
+/* 家族4人のお金：売買の記録(tr)と今の値段(px)から計算する */
+const num=x=>Number.isFinite(+x)?+x:0;
+const acct=(k,tr=money.tr)=>{const h={};let cash=num(fam.cap),bad=false;
+ for(const t of tr)if(t.k===k){const o=h[t.co]??={q:0,c:0};if(t.side==='buy'){o.q+=t.q;o.c+=t.q*t.p;cash-=t.q*t.p}else{const u=o.q?o.c/o.q:0;o.q-=t.q;o.c-=u*t.q;cash+=t.q*t.p}if(o.q<0||cash<-.01)bad=true}
+ const hold=Object.entries(h).filter(([,o])=>o.q>0).map(([co,o])=>({co,...o,now:money.px[co]!=null?num(money.px[co]):o.c/o.q})),st=hold.reduce((a,o)=>a+o.q*o.now,0);return{cash,hold,st,v:cash+st,bad}};
+const ed=()=>mode==='db';
+const pct=(a,b)=>b?Math.max(0,Math.min(100,a/b*100)):0;
+const histChart=()=>{const H=money.hist;if(H.length<2)return '';const all=H.flatMap(h=>h.v).concat(num(fam.cap)),lo=Math.min(...all)*.97,hi=Math.max(...all)*1.03,X=i=>10+i*(320/(H.length-1)),Y=v=>120-(v-lo)/(hi-lo||1)*108;
+ return `<section class="panel"><h2>${T('これまでの {動|うご}き',1)}</h2><svg class="chart" viewBox="0 0 340 142" role="img" aria-label="4人のお金の推移"><path d="M10 ${Y(num(fam.cap))}H330" style="stroke:var(--sub)" stroke-width="2" stroke-dasharray="5 5"/>${KID.map((_,k)=>`<polyline points="${H.map((h,i)=>X(i)+','+Y(num(h.v[k]))).join(' ')}" fill="none" stroke="${PC[k]}" stroke-width="3.5"/>`).join('')}<text x="10" y="138">${esc(H[0].d)}</text><text x="330" y="138" text-anchor="end">${esc(H.at(-1).d)}</text></svg><div class="row">${KID.map((_,k)=>`<span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="${PC[k]}"/></svg> ${name(k)}</span>`).join('')}</div><p class="sub">${T('{点線|てんせん}は はじめの お{金|かね}',1)}</p></section>`};
+const famView=()=>{const A=KID.map((_,k)=>acct(k)),mx=Math.max(num(fam.cap),...A.map(a=>a.v))*1.08,tot=A.reduce((a,x)=>a+x.v,0),cos=[...new Set(A.flatMap(a=>a.hold.map(h=>h.co)))],now=!ed()&&!money.at;
+ return `<main>${head(T('{家族|かぞく} 4{人|にん}の お{金|かね}',1))}<div class="stack">${now?'':`<section class="panel"><p class="sub">${T('4{人|にん} {合|あ}わせて',1)}</p><p style="font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.25">${yen(tot)}</p><p>${dif(tot,fam.cap*4,1)}</p><p class="sub">${money.at?esc(money.at)+T(' の {値段|ねだん}です。',1):T('まだ {買|か}って いません。はじめの お{金|かね}のままです。',1)}</p></section>
+ <div class="board">${[3,2,1,0].map(k=>{const a=A[k];return `<section class="panel"><div class="acct">${face(k)}<div><h2>${name(k)}</h2><p class="v">${yen(a.v)}</p><p>${dif(a.v,fam.cap,1)}</p></div></div><div class="meter" role="img" aria-label="株 ${yen(a.st)}、残り ${yen(a.cash)}"><i style="width:${pct(a.v,mx)}%"></i><i class="c" style="width:${pct(a.cash,mx)}%"></i><u style="left:${pct(fam.cap,mx)}%"></u></div><p class="sub">${T('{赤|あか}：{株|かぶ}',1)} ${yen(a.st)}<br>${T('{青|あお}：まだ {使|つか}って いない お{金|かね}',1)} ${yen(a.cash)}<br>${T('たて{線|せん}：はじめの',1)} ${yen(fam.cap)}</p>${a.hold.map(h=>`<div class="px"><span><b>${esc(h.co)}</b><br>${h.q}${T('{株|かぶ}',1)}</span><span>${yen(h.q*h.now)}<br>${dif(h.q*h.now,h.c,1)}</span></div>`).join('')}</section>`}).join('')}</div>${histChart()}`}
+ ${ed()?`<section class="panel"><h2>いまの値段を入れる</h2>${cos.length?`<form id="pf"><p>会議の日に、証券会社の画面で1株の値段を見て入れてください。</p><div class="two">${cos.map((c,i)=>`<label><span>${esc(c)}（円）</span><input id="px${i}" data-co="${esc(c)}" type="number" inputmode="decimal" min="0" step="any" value="${esc(money.px[c]??'')}" required></label>`).join('')}</div><div class="row" style="margin-top:14px"><button class="go">値段を更新して記録する</button></div></form>`:'<p>株を買うと、ここに会社が出ます。</p>'}</section>
+ <section class="panel"><h2>買った・売ったを記録する</h2><form id="tf"><div class="two"><label><span>だれの</span><select id="t-k" name="k">${[3,2,1,0].map(k=>`<option value="${k}">${esc(fam.nick[k]||LV[fam.lv[k]])}</option>`).join('')}</select></label><label><span>どちら</span><select id="t-side" name="side"><option value="buy">買った</option><option value="sell">売った</option></select></label><label><span>会社の名前</span><input id="t-co" name="co" list="cos" maxlength="40" required><datalist id="cos">${cos.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label><label><span>何株</span><input id="t-q" name="q" type="number" inputmode="numeric" min="1" step="1" required></label><label><span>1株の値段（円）</span><input id="t-p" name="p" type="number" inputmode="decimal" min="0.1" step="any" required></label></div><div class="row" style="margin-top:14px"><button class="go">記録する</button></div></form>${money.tr.slice().reverse().map(t=>`<div class="px"><span>${esc(t.d)} ${esc(fam.nick[t.k]||LV[fam.lv[t.k]])}<br>${esc(t.co)} ${t.q}株 ${t.side==='buy'?'買い':'売り'}</span><span>${yen(t.q*t.p)}<br><button class="plain" data-a="deltr" data-v="${esc(t.id)}">${ui.del===t.id?'本当に取り消す':'取り消す'}</button></span></div>`).join('')}<p class="sub" style="margin-top:10px">税金、手数料、配当は計算に入れていません。</p></section>
+ <section class="panel"><h2>お子さんの端末に届ける</h2><p>「家族コード」をコピーして、LINEなどでお子さんに送ります。お子さんは自分の端末でこの画面を開き、コードをはりつけます。値段を更新したら、新しいコードを送ってください。</p><div class="row" style="margin-top:12px"><button class="go" data-a="copyfam">家族コードをコピー</button></div><textarea id="fc" rows="3" readonly aria-label="家族コード" style="margin-top:12px">${famCode()}</textarea><p class="sub">コードには、呼び名、4人のお金の記録、買える会社の番号が入っています。家族だけに送ってください。</p>${sitePanel()}</section>`
+ :SITE?`<button data-a="reload">${T('{新|あたら}しい {数字|すうじ}を {読|よ}む',1)}</button>`:mode==='local'?`<section class="panel"><h2>${T('{家族|かぞく}コードを {入|い}れる',1)}</h2><p>${T('おうちの {人|ひと}から とどいた コードを、ここに はりつけてね。',1)}</p><form id="rf"><textarea id="r-c" name="c" rows="3" required aria-label="家族コード"></textarea><div class="row" style="margin-top:12px"><button class="go">${T('{入|い}れる',1)}</button></div></form></section>`:''}</div></main>`};
+const enc=o=>{let b='';for(const c of new TextEncoder().encode(JSON.stringify(o)))b+=String.fromCharCode(c);return 'KABU1:'+btoa(b)};
+const share=()=>({f:{nick:fam.nick,yomi:fam.yomi,lv:fam.lv,face:fam.face,cap:fam.cap,house:fam.house,houseY:fam.houseY,day:fam.day},m:{tr:money.tr,px:money.px,hist:money.hist.slice(-24),at:money.at||today()}}),famCode=()=>enc({...share(),...(list?{l:bits()}:{})});
+const dec=t=>{const x=t.replace(/\s/g,'').match(/KABU1:([A-Za-z0-9+/=]+)/);return valid(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1]),c=>c.charCodeAt(0)))))};
+const valid=o=>{const f=o.f,m=o.m,L=o.l,S=a=>[0,1,2,3].map(i=>String(a?.[i]??'').slice(0,12)),I=(a,n)=>[0,1,2,3].map(i=>Math.min(n,Math.max(0,num(a?.[i])|0)));
+ return{f:{nick:S(f.nick),yomi:S(f.yomi),lv:I(f.lv,3),face:I(f.face,5),cap:num(f.cap),house:String(f.house??'').slice(0,12),houseY:String(f.houseY??'').slice(0,16),day:String(f.day)},m:{tr:m.tr.map(t=>({id:String(t.id),k:Math.min(3,Math.max(0,num(t.k)|0)),co:String(t.co),side:t.side==='sell'?'sell':'buy',q:num(t.q),p:num(t.p),d:String(t.d)})),px:Object.fromEntries(Object.entries(m.px).map(([c,p])=>[c,num(p)])),hist:m.hist.map(h=>({d:String(h.d),v:[0,1,2,3].map(i=>num(h.v[i]))})),at:String(m.at)},l:!L||!/^\d{4}-\d\d-\d\d$/.test(L.d)?null:typeof L.t==='string'?{d:L.d,n:num(L.n),t:L.t}:/^[A-Za-z0-9+/]{1450,1451}={0,2}$/.test(L.b)?{d:L.d,n:num(L.n),b:L.b,x:(Array.isArray(L.x)?L.x:[]).filter(c=>CODE.test(c))}:null}};
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
+const mark=()=>{money.at=today();const h={d:money.at,v:KID.map((_,k)=>Math.round(acct(k).v))};money.hist=[...money.hist.filter(x=>x.d!==h.d),h];save('money',money)};
+const SUB={
+ gf:f=>{const p=f.p.value;gate='wait';render();siteLoad(p)},
+ sf:async f=>{if(new Set(pw(f.p.value)).size<8||pw(f.p.value).length<12)return tell('合言葉が短すぎるか、同じ文字が多すぎます。空白をのぞいて12文字以上にしてください。');const b=f.querySelector('button');b.disabled=true;try{const data=await seal(f.p.value,{...share(),...(list?.t?{l:list}:{})});await dl.save({filename:'kazoku.json',data});tell('ファイルを作りました。kazoku.json をClaudeに送ってください。')}catch(e){tell('ファイルを保存できませんでした。もう一度おしてください。')}b.disabled=false},
+ lf:f=>{const p=ui.imp;list={d:f.d.value,n:p.n,t:p.t};ui.imp=null;save('list',list);render();document.getElementById('listp').scrollIntoView();tell('一覧を入れました。「さがす」で使えます。')},
+ pf:f=>{for(const i of f.querySelectorAll('[data-co]'))money.px[i.dataset.co]=num(i.value);mark();render();tell('値段を更新しました。新しい家族コードを送ってください。')},
+ tf:f=>{const d=new FormData(f),t={id:'t'+Date.now().toString(36),k:+d.get('k'),co:d.get('co').trim(),side:d.get('side'),q:Math.floor(num(d.get('q'))),p:num(d.get('p')),d:today()};if(!t.co||t.q<1||t.p<=0)return;
+  if(acct(t.k,[...money.tr,t]).bad)return tell(t.side==='buy'?'残りのお金が足りません。株数と値段を確かめてください。':'持っている株より多く売ることはできません。');
+  money.tr.push(t);money.px[t.co]=t.p;mark();render();tell('記録しました')},
+ rf:f=>{try{take(dec(f.c.value));ui.les=null;top();tell('とどいたよ！')}catch(e){tell('コードが ちがう みたい。さいしょから さいごまで コピーしてね。')}}};
+
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);tell(ok)}catch(e){tell('コピーできませんでした。文字を長押しして選んでください。')}};
+
+const render=()=>{const f=document.activeElement?.id;
+ app.innerHTML=gate?gateView():ui.k<0&&!ui.parent&&!ui.fam?home():mode==='load'?`<main>${head('')}<p>記録を読みこんでいます…</p></main>`:ui.parent?parentView():ui.fam?famView():kidView();
+ if(f)document.getElementById(f)?.focus({preventScroll:true})};
+const top=()=>{render();scrollTo(0,0)};
+const saveFam=()=>save('family',fam);
+const readHash=()=>{const h=location.hash.slice(1),k=HASH.indexOf(h);ui={...ui,k,parent:h==='parents',fam:h==='family',tab:k===ui.k?ui.tab:'learn',les:k===ui.k?ui.les:null,card:k===ui.k?ui.card:null,del:null,cat:k===ui.k?ui.cat:null,co:k===ui.k?ui.co:null};top()};
+const go=h=>{tts?.stop?.();if(location.hash.slice(1)===h)readHash();else location.hash=h};
+const A={
+ home:()=>go('home'),fam:()=>go('family'),copyfam:()=>copy(famCode(),'コピーしました。家族だけに送ってください。'),
+ copycard:v=>{const c=cards[v];copy([...F,...NUM].filter(f=>c[f[0]]).map(f=>plain(f[1],2)+'：'+c[f[0]]).join('\n'),lv()===0?'コピー したよ':'コピーしました')},
+ deltr:v=>{if(ui.del!==v){ui.del=v;return render()}const n=money.tr.filter(t=>t.id!==v);ui.del=null;if(KID.some((_,k)=>acct(k,n).bad)){render();return tell('あとの売買と合わなくなるため、取り消せません。新しい記録から順に取り消してください。')}money.tr=n;mark();render()},parent:()=>go('parents'),kid:v=>go(HASH[v]),
+ tab:v=>{ui.tab=v;ui.card=null;ui.cat=ui.co=null;ui.del=null;top()},les:v=>{ui.les=+v;ui.q=0;ui.pick=null;top()},unles:()=>{ui.les=null;top()},toplay:()=>{ui.les=null;ui.tab='play';top()},
+ nextq:()=>{ui.q++;ui.pick=null;if(ui.q>LES[lv()][ui.les].q.length){(kid().done||={})[lv()+'-'+ui.les]=true;saveKid()}top()},
+ ans:v=>{ui.pick=+v;render()},
+ buy:v=>{const s=kid().sim;if(s.cash>=s.p[v]){s.cash-=s.p[v];s.q[v]++;saveKid();render()}},
+ sell:v=>{const s=kid().sim;if(s.q[v]>0){s.cash+=s.p[v];s.q[v]--;saveKid();render()}},
+ adv:()=>{kid().sim.ph='news';saveKid();top()},guess:v=>{const s=kid().sim;s.g=+v;stepSim(s);saveKid();top()},
+ cont:()=>{const s=kid().sim;s.ph=s.m>=MON[s.l]?'end':'trade';saveKid();top()},again:()=>{kid().sim=newSim(lv());saveKid();top()},
+ cat:v=>{ui.cat=+v;top()},uncat:()=>{ui.cat=null;top()},co:v=>{ui.co=v;ui.chk=[];top()},unco:()=>{ui.co=null;top()},
+ buyflow:v=>{ui.buy=v||null;ui.tab='buy';top()},reload:()=>siteLoad(),
+ unimp:()=>{ui.imp=null;render()},
+ chk:v=>{v=+v;ui.chk=ui.chk.includes(v)?ui.chk.filter(x=>x!==v):[...ui.chk,v];render()},
+ mkcard:()=>{const l=lv(),c=getCo(ui.co);ui.card={co:plain(c[2],l),biz:lib().m.get(ui.co)?.ind?'':plain(c[3],l),why:ui.chk.map(i=>plain(CHK[i],l)).join(l?'。':'。 ')+(ui.chk.length?'。':''),price:c[4]?round10(c[4]):''};ui.tab='card';ui.cat=ui.co=null;top()},
+ newcard:()=>{ui.card={};top()},newcard2:()=>{ui.tab='card';ui.card={};top()},uncard:()=>{ui.card=null;top()},edit:v=>{ui.card={...cards[v],id:v};top()},
+ del:v=>{ui.del=v;render()},delno:()=>{ui.del=null;render()},delyes:v=>{delete cards[v];ui.del=null;save('card-'+v,null);render()},
+ reset:()=>{fam.steps=[];saveFam();render()},
+ speak:async()=>{try{await tts.speak(speech,{rate:.85,language:'ja'})}catch(e){if(e?.code==='not_granted'){tts=null;render()}else if(!/stop|replac|cancel|abort/.test(e?.code||''))tell('いまは声を出せません。')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id==='qs'){ui.qs=e.target.value;document.getElementById('res').innerHTML=results(lv());return}if(e.target.closest('#cf')){ui.card[e.target.name]=e.target.value;document.getElementById('cs').innerHTML=sumText(ui.card,lv())}});
+document.addEventListener('submit',e=>{e.preventDefault();if(SUB[e.target.id])return SUB[e.target.id](e.target);const c={...ui.card},id=c.id||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);delete c.id;if(!String(c.co||'').trim())return;c.kid=KID[ui.k];c.at=c.at||Date.now();cards[id]=c;save('card-'+id,c);ui.card=null;top();tell(lv()===0?'ほぞん したよ':'保存しました')});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id==='csv')return loadCsv(t.files[0]);if(d.step!=null){fam.steps=t.checked?[...fam.steps,+d.step]:fam.steps.filter(x=>x!==+d.step)}
+ else if(d.n!=null){fam.nick=fam.nick.map((x,i)=>i===+d.n?t.value.trim():x)}
+ else if(d.y!=null){fam.yomi=fam.yomi.map((x,i)=>i===+d.y?t.value.trim():x)}
+ else if(d.s){if(d.s.startsWith('face'))fam.face=fam.face.map((x,i)=>i===+d.s[4]?+t.value:x);else if(d.s.startsWith('lv'))fam.lv=fam.lv.map((x,i)=>i===+d.s[2]?+t.value:x);else if(d.s==='cap')fam[d.s]=Math.max(0,+t.value||0);else fam[d.s]=t.value}else return;
+ saveFam();tell('設定を保存しました')});
+addEventListener('hashchange',readHash);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ui:{...ui,imp:null}}));
+const start=d=>{if(d?.ui)ui={...ui,...d.ui};readHash();if(SITE&&location.protocol==='http:'&&location.hostname!=='localhost')return location.replace(location.href.replace('http:','https:'));if(SITE){goLocal();siteLoad()}else connect();getTts()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
